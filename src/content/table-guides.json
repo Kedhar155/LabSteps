@@ -1,0 +1,577 @@
+{
+  "solar-a": {
+    "variableColumn": "r",
+    "quantities": [
+      {
+        "name": "Open-circuit voltage",
+        "symbol": "V_{\\mathrm{oc}}"
+      },
+      {
+        "name": "Short-circuit current",
+        "symbol": "I_{\\mathrm{sc}}"
+      },
+      {
+        "name": "Illuminated cell area",
+        "symbol": "A"
+      },
+      {
+        "name": "Incident irradiance",
+        "symbol": "G"
+      },
+      {
+        "name": "Lamp-to-cell distance",
+        "symbol": "\\ell"
+      },
+      {
+        "name": "Maximum-power voltage",
+        "symbol": "V_{\\mathrm m}"
+      },
+      {
+        "name": "Maximum-power current",
+        "symbol": "I_{\\mathrm m}"
+      },
+      {
+        "name": "Fill factor",
+        "symbol": "\\mathrm{FF}"
+      },
+      {
+        "name": "Efficiency",
+        "symbol": "\\eta"
+      }
+    ]
+  },
+  "solar-b": {
+    "variableColumn": "r",
+    "quantities": [
+      {
+        "name": "Open-circuit voltage",
+        "symbol": "V_{\\mathrm{oc}}"
+      },
+      {
+        "name": "Short-circuit current",
+        "symbol": "I_{\\mathrm{sc}}"
+      },
+      {
+        "name": "Illuminated cell area",
+        "symbol": "A"
+      },
+      {
+        "name": "Incident irradiance",
+        "symbol": "G"
+      },
+      {
+        "name": "Lamp-to-cell distance",
+        "symbol": "\\ell"
+      },
+      {
+        "name": "Maximum-power voltage",
+        "symbol": "V_{\\mathrm m}"
+      },
+      {
+        "name": "Maximum-power current",
+        "symbol": "I_{\\mathrm m}"
+      },
+      {
+        "name": "Fill factor",
+        "symbol": "\\mathrm{FF}"
+      },
+      {
+        "name": "Efficiency",
+        "symbol": "\\eta"
+      }
+    ]
+  },
+  "solar-series": {
+    "variableColumn": "r",
+    "quantities": [
+      {
+        "name": "Open-circuit voltage",
+        "symbol": "V_{\\mathrm{oc}}"
+      },
+      {
+        "name": "Short-circuit current",
+        "symbol": "I_{\\mathrm{sc}}"
+      },
+      {
+        "name": "Illuminated cell area",
+        "symbol": "A"
+      },
+      {
+        "name": "Incident irradiance",
+        "symbol": "G"
+      },
+      {
+        "name": "Lamp-to-cell distance",
+        "symbol": "\\ell"
+      },
+      {
+        "name": "Maximum-power voltage",
+        "symbol": "V_{\\mathrm m}"
+      },
+      {
+        "name": "Maximum-power current",
+        "symbol": "I_{\\mathrm m}"
+      },
+      {
+        "name": "Fill factor",
+        "symbol": "\\mathrm{FF}"
+      },
+      {
+        "name": "Efficiency",
+        "symbol": "\\eta"
+      }
+    ]
+  },
+  "solar-parallel": {
+    "variableColumn": "r",
+    "quantities": [
+      {
+        "name": "Open-circuit voltage",
+        "symbol": "V_{\\mathrm{oc}}"
+      },
+      {
+        "name": "Short-circuit current",
+        "symbol": "I_{\\mathrm{sc}}"
+      },
+      {
+        "name": "Illuminated cell area",
+        "symbol": "A"
+      },
+      {
+        "name": "Incident irradiance",
+        "symbol": "G"
+      },
+      {
+        "name": "Lamp-to-cell distance",
+        "symbol": "\\ell"
+      },
+      {
+        "name": "Maximum-power voltage",
+        "symbol": "V_{\\mathrm m}"
+      },
+      {
+        "name": "Maximum-power current",
+        "symbol": "I_{\\mathrm m}"
+      },
+      {
+        "name": "Fill factor",
+        "symbol": "\\mathrm{FF}"
+      },
+      {
+        "name": "Efficiency",
+        "symbol": "\\eta"
+      }
+    ]
+  },
+  "solar-results": {
+    "variableColumn": "distance",
+    "quantities": [
+      {
+        "name": "Open-circuit voltage",
+        "symbol": "V_{\\mathrm{oc}}"
+      },
+      {
+        "name": "Short-circuit current",
+        "symbol": "I_{\\mathrm{sc}}"
+      },
+      {
+        "name": "Illuminated cell area",
+        "symbol": "A"
+      },
+      {
+        "name": "Incident irradiance",
+        "symbol": "G"
+      },
+      {
+        "name": "Maximum-power voltage",
+        "symbol": "V_{\\mathrm m}"
+      },
+      {
+        "name": "Maximum-power current",
+        "symbol": "I_{\\mathrm m}"
+      },
+      {
+        "name": "Number of cells",
+        "symbol": "N"
+      }
+    ]
+  },
+  "led-iv": {
+    "variableColumn": "v",
+    "quantities": [
+      {
+        "name": "LED wavelength",
+        "symbol": "\\lambda"
+      },
+      {
+        "name": "Supply voltage",
+        "symbol": "V_{\\mathrm s}"
+      },
+      {
+        "name": "Barrier potential",
+        "symbol": "V_{\\mathrm B}"
+      },
+      {
+        "name": "Current-limiting resistance",
+        "symbol": "R_{\\mathrm s}"
+      }
+    ]
+  },
+  "led-h": {
+    "variableColumn": "wavelength",
+    "quantities": [
+      {
+        "name": "Slope of the barrier-potential graph",
+        "symbol": "M"
+      },
+      {
+        "name": "Mean Planck constant",
+        "symbol": "\\overline h"
+      },
+      {
+        "name": "Electron charge",
+        "symbol": "e"
+      },
+      {
+        "name": "Speed of light",
+        "symbol": "c"
+      }
+    ]
+  },
+  "tunnel-energy-a": {
+    "variableColumn": "e",
+    "quantities": [
+      {
+        "name": "Barrier height",
+        "symbol": "V_0"
+      },
+      {
+        "name": "Barrier width",
+        "symbol": "a"
+      },
+      {
+        "name": "Particle mass",
+        "symbol": "m"
+      },
+      {
+        "name": "Reduced Planck constant",
+        "symbol": "\\hbar"
+      }
+    ]
+  },
+  "tunnel-energy-b": {
+    "variableColumn": "e",
+    "quantities": [
+      {
+        "name": "Barrier height",
+        "symbol": "V_0"
+      },
+      {
+        "name": "Barrier width",
+        "symbol": "a"
+      },
+      {
+        "name": "Particle mass",
+        "symbol": "m"
+      },
+      {
+        "name": "Reduced Planck constant",
+        "symbol": "\\hbar"
+      }
+    ]
+  },
+  "tunnel-width-a": {
+    "variableColumn": "a",
+    "quantities": [
+      {
+        "name": "Particle energy",
+        "symbol": "E"
+      },
+      {
+        "name": "Barrier height",
+        "symbol": "V_0"
+      },
+      {
+        "name": "Particle mass",
+        "symbol": "m"
+      },
+      {
+        "name": "Reduced Planck constant",
+        "symbol": "\\hbar"
+      }
+    ]
+  },
+  "tunnel-width-b": {
+    "variableColumn": "a",
+    "quantities": [
+      {
+        "name": "Particle energy",
+        "symbol": "E"
+      },
+      {
+        "name": "Barrier height",
+        "symbol": "V_0"
+      },
+      {
+        "name": "Particle mass",
+        "symbol": "m"
+      },
+      {
+        "name": "Reduced Planck constant",
+        "symbol": "\\hbar"
+      }
+    ]
+  },
+  "pd-dark": {
+    "variableColumn": "v",
+    "quantities": [
+      {
+        "name": "Protective series resistance",
+        "symbol": "R_{\\mathrm s}"
+      },
+      {
+        "name": "Approved reverse-voltage limit",
+        "symbol": "V_{\\mathrm R,\\max}"
+      }
+    ]
+  },
+  "pd-light": {
+    "variableColumn": "v",
+    "quantities": [
+      {
+        "name": "Incident optical power",
+        "symbol": "P_{\\mathrm{opt}}"
+      },
+      {
+        "name": "Responsivity",
+        "symbol": "\\mathcal R"
+      },
+      {
+        "name": "Relative current change",
+        "symbol": "\\delta_I"
+      }
+    ]
+  },
+  "pd-distance": {
+    "variableColumn": "distance",
+    "quantities": [
+      {
+        "name": "Incident optical power",
+        "symbol": "P_{\\mathrm{opt}}"
+      },
+      {
+        "name": "Responsivity",
+        "symbol": "\\mathcal R"
+      },
+      {
+        "name": "Inverse-square distance",
+        "symbol": "1/r^2"
+      }
+    ]
+  },
+  "electron-rings": {
+    "variableColumn": "u",
+    "quantities": [
+      {
+        "name": "Target-to-screen distance",
+        "symbol": "L"
+      },
+      {
+        "name": "Inner-ring lattice spacing",
+        "symbol": "d_1"
+      },
+      {
+        "name": "Outer-ring lattice spacing",
+        "symbol": "d_2"
+      },
+      {
+        "name": "Vernier least count",
+        "symbol": "\\mathrm{LC}"
+      },
+      {
+        "name": "Signed zero correction",
+        "symbol": "z_0"
+      },
+      {
+        "name": "Electron mass",
+        "symbol": "m_{\\mathrm e}"
+      },
+      {
+        "name": "Electron charge",
+        "symbol": "e"
+      },
+      {
+        "name": "Planck constant",
+        "symbol": "h"
+      }
+    ]
+  },
+  "slit-scan": {
+    "variableColumn": "x",
+    "quantities": [
+      {
+        "name": "Slit-to-detector distance",
+        "symbol": "D"
+      },
+      {
+        "name": "Laser wavelength",
+        "symbol": "\\lambda"
+      },
+      {
+        "name": "Micrometer least count",
+        "symbol": "\\mathrm{LC}"
+      },
+      {
+        "name": "Central-maximum position",
+        "symbol": "x_0"
+      },
+      {
+        "name": "Left first-minimum position",
+        "symbol": "x_{-1}"
+      },
+      {
+        "name": "Right first-minimum position",
+        "symbol": "x_{+1}"
+      }
+    ]
+  },
+  "slit-width": {
+    "variableColumn": "m",
+    "quantities": [
+      {
+        "name": "Laser wavelength",
+        "symbol": "\\lambda"
+      },
+      {
+        "name": "Central-maximum position",
+        "symbol": "x_0"
+      },
+      {
+        "name": "Left minimum position",
+        "symbol": "x_{-m}"
+      },
+      {
+        "name": "Right minimum position",
+        "symbol": "x_{+m}"
+      },
+      {
+        "name": "Mean width of one slit",
+        "symbol": "\\overline d"
+      }
+    ]
+  },
+  "slit-uncertainty": {
+    "variableColumn": "d",
+    "quantities": [
+      {
+        "name": "Laser wavelength",
+        "symbol": "\\lambda"
+      },
+      {
+        "name": "Planck constant",
+        "symbol": "h"
+      },
+      {
+        "name": "Photon momentum",
+        "symbol": "p"
+      },
+      {
+        "name": "Position-spread scale",
+        "symbol": "\\Delta y"
+      },
+      {
+        "name": "Characteristic uncertainty product",
+        "symbol": "\\Delta y\\cdot\\Delta p_y"
+      }
+    ]
+  },
+  "single-bloch": {
+    "variableColumn": "theta",
+    "quantities": [
+      {
+        "name": "Probability of zero",
+        "symbol": "P(0)"
+      },
+      {
+        "name": "Probability of one",
+        "symbol": "P(1)"
+      },
+      {
+        "name": "Bloch x-coordinate",
+        "symbol": "r_x"
+      },
+      {
+        "name": "Bloch y-coordinate",
+        "symbol": "r_y"
+      },
+      {
+        "name": "Bloch z-coordinate",
+        "symbol": "r_z"
+      }
+    ]
+  },
+  "single-pauli": {
+    "variableColumn": "input",
+    "quantities": [
+      {
+        "name": "State normalisation",
+        "symbol": "|\\alpha|^2+|\\beta|^2"
+      },
+      {
+        "name": "Probability of zero",
+        "symbol": "P(0)"
+      },
+      {
+        "name": "Probability of one",
+        "symbol": "P(1)"
+      }
+    ]
+  },
+  "single-h": {
+    "variableColumn": "input",
+    "quantities": [
+      {
+        "name": "State normalisation",
+        "symbol": "|\\alpha|^2+|\\beta|^2"
+      },
+      {
+        "name": "Probability of zero",
+        "symbol": "P(0)"
+      },
+      {
+        "name": "Probability of one",
+        "symbol": "P(1)"
+      }
+    ]
+  },
+  "two-angles": {
+    "variableColumn": "input",
+    "quantities": [
+      {
+        "name": "Coefficient determinant",
+        "symbol": "\\det C"
+      },
+      {
+        "name": "State normalisation",
+        "symbol": "\\sum_{i,j\\in\\{0,1\\}}|c_{ij}|^2"
+      }
+    ]
+  },
+  "two-gates": {
+    "variableColumn": "input",
+    "quantities": [
+      {
+        "name": "Input-state normalisation",
+        "symbol": "\\langle\\Psi|\\Psi\\rangle"
+      },
+      {
+        "name": "Output-state normalisation",
+        "symbol": "\\langle\\Psi_{\\mathrm{out}}|\\Psi_{\\mathrm{out}}\\rangle"
+      },
+      {
+        "name": "Coefficient determinant",
+        "symbol": "\\det C"
+      }
+    ]
+  }
+}

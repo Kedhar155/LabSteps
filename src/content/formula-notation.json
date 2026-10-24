@@ -1,0 +1,56 @@
+{
+  "solar": [
+    ["P=V\\cdot I", "P\\,(\\mathrm W)=\\frac{V\\,(\\mathrm V)\\cdot I\\,(\\mathrm{mA})}{1000}"],
+    ["P_{\\max}=V_{\\mathrm m}\\cdot I_{\\mathrm m}"],
+    ["\\mathrm{FF}=\\frac{P_{\\max}}{V_{\\mathrm{oc}}\\cdot I_{\\mathrm{sc}}}"],
+    ["\\eta=\\frac{P_{\\max}}{A\\cdot G}\\times100\\%"],
+    ["V_{\\mathrm{total}}\\approx\\sum_{i=1}^{N}V_i\\quad(\\text{series})", "I_{\\mathrm{total}}\\approx\\sum_{i=1}^{N}I_i\\quad(\\text{parallel})"]
+  ],
+  "planck": [
+    ["h=\\frac{e\\cdot V_{\\mathrm B}\\cdot\\lambda}{c}"],
+    ["I\\approx a\\cdot V+b", "V_{\\mathrm B}=-\\frac{b}{a}"],
+    ["V_{\\mathrm B}=M\\cdot\\frac{1}{\\lambda}+b", "h=\\frac{e\\cdot M}{c}"],
+    ["\\overline h=\\frac{1}{N}\\sum_{i=1}^{N}h_i"]
+  ],
+  "tunnelling": [
+    ["V(x)=\\begin{cases}0,&x<0\\\\V_0,&0\\leq x\\leq a\\\\0,&x>a\\end{cases}"],
+    ["T=\\left[1+\\frac{V_0^2\\cdot\\sinh^2(\\kappa\\cdot a)}{4\\cdot E\\cdot(V_0-E)}\\right]^{-1}", "\\kappa=\\frac{\\sqrt{2\\cdot m\\cdot(V_0-E)}}{\\hbar}"],
+    ["T=\\left[1+\\frac{V_0^2\\cdot\\sin^2(q\\cdot a)}{4\\cdot E\\cdot(E-V_0)}\\right]^{-1}", "q=\\frac{\\sqrt{2\\cdot m\\cdot(E-V_0)}}{\\hbar}"],
+    ["T\\big|_{E=V_0}=\\left[1+\\frac{m\\cdot V_0\\cdot a^2}{2\\cdot\\hbar^2}\\right]^{-1}", "\\hbar=\\frac{h}{2\\cdot\\pi}"],
+    ["T=|t|^2=\\bigl(\\operatorname{Re}t\\bigr)^2+\\bigl(\\operatorname{Im}t\\bigr)^2", "|t|=\\sqrt T", "\\ln T=\\log_{\\mathrm e}T"]
+  ],
+  "photodiode": [
+    ["I_{\\mathrm{ph}}=I_{\\mathrm{illum}}-I_{\\mathrm D}"],
+    ["\\mathcal R=\\frac{I_{\\mathrm{ph}}}{P_{\\mathrm{opt}}}\\quad(\\mathrm{A/W})"],
+    ["\\delta_I=\\frac{I_{\\mathrm{illum}}-I_{\\mathrm D}}{I_{\\mathrm D}}\\times100\\%"],
+    ["\\text{Illumination}\\propto\\frac{1}{r^2}\\quad(\\text{ideal point source})"]
+  ],
+  "electron": [
+    ["\\lambda_{\\mathrm{dB}}=\\frac{h}{\\sqrt{2\\cdot m_{\\mathrm e}\\cdot e\\cdot U}}"],
+    ["\\tan(2\\theta)=\\frac{D}{2\\cdot L}", "\\theta=\\frac{1}{2}\\arctan\\!\\left(\\frac{D}{2\\cdot L}\\right)"],
+    ["\\lambda_{\\mathrm B}=2\\cdot d\\cdot\\sin\\theta\\quad(n=1)"],
+    ["d_1\\approx0.213\\,\\mathrm{nm}\\quad(\\text{inner ring})", "d_2\\approx0.123\\,\\mathrm{nm}\\quad(\\text{outer ring})"],
+    ["K=e\\cdot U\\quad(\\mathrm J)", "\\frac{K}{1\\,\\mathrm{eV}}=\\frac{U}{1\\,\\mathrm V}"]
+  ],
+  "single-slit": [
+    ["d\\cdot\\sin\\theta_m=m\\cdot\\lambda", "\\theta_m=\\arctan\\!\\left(\\frac{a_m}{D}\\right)"],
+    ["d=\\frac{m\\cdot\\lambda}{\\sin\\!\\left[\\arctan\\!\\left(\\frac{a_m}{D}\\right)\\right]}"],
+    ["p=\\frac{h}{\\lambda}", "\\Delta p_y\\approx\\frac{h}{\\lambda}\\cdot\\sin\\theta_1"],
+    ["\\Delta y\\approx d", "\\Delta y\\cdot\\Delta p_y\\approx h"],
+    ["Q=\\frac{d}{\\lambda}\\cdot\\sin\\!\\left[\\arctan\\!\\left(\\frac{a_1}{D}\\right)\\right]\\approx1"]
+  ],
+  "single-qubit": [
+    ["|\\psi\\rangle=\\alpha|0\\rangle+\\beta|1\\rangle", "|\\alpha|^2+|\\beta|^2=1"],
+    ["\\alpha=\\cos\\!\\left(\\frac{\\theta}{2}\\right)", "\\beta=\\mathrm e^{\\mathrm i\\phi}\\cdot\\sin\\!\\left(\\frac{\\theta}{2}\\right)"],
+    ["r_x=\\sin\\theta\\cdot\\cos\\phi", "r_y=\\sin\\theta\\cdot\\sin\\phi", "r_z=\\cos\\theta"],
+    ["X\\begin{bmatrix}\\alpha\\\\\\beta\\end{bmatrix}=\\begin{bmatrix}\\beta\\\\\\alpha\\end{bmatrix}", "Y\\begin{bmatrix}\\alpha\\\\\\beta\\end{bmatrix}=\\begin{bmatrix}-\\mathrm i\\beta\\\\\\mathrm i\\alpha\\end{bmatrix}", "Z\\begin{bmatrix}\\alpha\\\\\\beta\\end{bmatrix}=\\begin{bmatrix}\\alpha\\\\-\\beta\\end{bmatrix}"],
+    ["H\\begin{bmatrix}\\alpha\\\\\\beta\\end{bmatrix}=\\frac{1}{\\sqrt2}\\begin{bmatrix}\\alpha+\\beta\\\\\\alpha-\\beta\\end{bmatrix}"]
+  ],
+  "double-qubit": [
+    ["|\\Psi\\rangle=c_{00}|00\\rangle+c_{01}|01\\rangle", "\\phantom{|\\Psi\\rangle={}}+c_{10}|10\\rangle+c_{11}|11\\rangle"],
+    ["\\mathrm{CNOT}:\\begin{bmatrix}c_{00}\\\\c_{01}\\\\c_{10}\\\\c_{11}\\end{bmatrix}\\longmapsto\\begin{bmatrix}c_{00}\\\\c_{01}\\\\c_{11}\\\\c_{10}\\end{bmatrix}"],
+    ["\\mathrm{SWAP}:\\begin{bmatrix}c_{00}\\\\c_{01}\\\\c_{10}\\\\c_{11}\\end{bmatrix}\\longmapsto\\begin{bmatrix}c_{00}\\\\c_{10}\\\\c_{01}\\\\c_{11}\\end{bmatrix}"],
+    ["\\det C=c_{00}\\cdot c_{11}-c_{01}\\cdot c_{10}=0"],
+    ["\\theta=2\\cdot\\arccos|\\alpha|", "\\phi=\\arg\\beta-\\arg\\alpha"]
+  ]
+}

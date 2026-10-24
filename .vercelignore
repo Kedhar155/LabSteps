@@ -1,0 +1,7 @@
+node_modules
+qa
+tmp
+baseline-desktop.png
+.figma
+.git
+*.zip

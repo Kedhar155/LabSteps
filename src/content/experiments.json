@@ -1,0 +1,2988 @@
+[
+  {
+    "id": "solar",
+    "name": "Solar Cell Characteristics",
+    "manualNumber": 1,
+    "cat": "Semiconductors",
+    "sourcePages": "19–29 (PDF 22–32)",
+    "time": "Guided lab session",
+    "level": "Medium",
+    "hue": "from-amber-100 to-orange-200",
+    "description": "Measure the I–V and power–voltage characteristics of a silicon solar cell, locate its maximum-power point, and compare series and parallel connections.",
+    "materials": [
+      "Silicon solar cells",
+      "5 W lamp and holder",
+      "Lux meter; irradiance meter if available",
+      "Two DC multimeters",
+      "Breadboard and insulated leads",
+      "Load resistors: 100 Ω to 10 kΩ",
+      "Ruler and cell-area measurement"
+    ],
+    "safety": [
+      "Use only the small laboratory cells and approved lamp supply. Do not connect the cell to a mains outlet or external voltage source.",
+      "Cover the cell or switch off illumination before changing wiring. A hot lamp needs space and cooling time.",
+      "Measure Isc only with the meter configured for current and within its rating; restore the voltage lead socket before measuring voltage."
+    ],
+    "formulas": [
+      {
+        "label": "Electrical power",
+        "expression": "P = V I = V × I(mA) / 1000",
+        "notes": "V in volts; I in amperes; P in watts."
+      },
+      {
+        "label": "Maximum-power point",
+        "expression": "Pmax = Vm Im",
+        "notes": "Choose the largest measured V×I product. Vm and Im are from that same row, not separately the largest V and I."
+      },
+      {
+        "label": "Fill factor",
+        "expression": "FF = Pmax / (Voc Isc)",
+        "notes": "Dimensionless. Express all currents in the same unit."
+      },
+      {
+        "label": "Conversion efficiency",
+        "expression": "η = 100 Pmax / (A G)",
+        "notes": "A is illuminated active area in m²; G is irradiance in W/m². Lux is not W/m² and lamp electrical wattage is not optical power falling on the cell."
+      },
+      {
+        "label": "Combining matched cells",
+        "expression": "Series: Vtotal ≈ ΣV; parallel: Itotal ≈ ΣI",
+        "notes": "Series current is limited by the weakest cell. Parallel branches share voltage. Compare under the same illumination."
+      }
+    ],
+    "tables": [
+      {
+        "id": "solar-a",
+        "title": "Table 1 · Single cell, first distance",
+        "columns": [
+          {
+            "key": "r",
+            "label": "Resistance (kΩ)",
+            "kind": "number"
+          },
+          {
+            "key": "i",
+            "label": "Current (mA)",
+            "kind": "number"
+          },
+          {
+            "key": "v",
+            "label": "Voltage (V)",
+            "kind": "number"
+          },
+          {
+            "key": "p",
+            "label": "Power (W)",
+            "kind": "number"
+          }
+        ],
+        "instructions": [
+          "Use one row for each load: 0.10, 0.22, 0.50, 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10 kΩ. Enter the measured current and the voltage across that load in the same row.",
+          "Calculate power in watts as P = V × I(mA) / 1000. Do not multiply milliamperes by volts and label the result watts.",
+          "Record distance, active illuminated area, Voc, Isc and the illumination reading in the table conditions. Use the same current units throughout."
+        ],
+        "rows": 13,
+        "context": [
+          "Lamp distance (cm)",
+          "Active cell area (m²)",
+          "Voc (V)",
+          "Isc (mA)",
+          "Illuminance (lux)",
+          "Irradiance if measured (W/m²)"
+        ],
+        "plot": {
+          "x": "v",
+          "ys": [
+            "i",
+            "p"
+          ]
+        }
+      },
+      {
+        "id": "solar-b",
+        "title": "Table 2 · Single cell, second distance",
+        "columns": [
+          {
+            "key": "r",
+            "label": "Resistance (kΩ)",
+            "kind": "number"
+          },
+          {
+            "key": "i",
+            "label": "Current (mA)",
+            "kind": "number"
+          },
+          {
+            "key": "v",
+            "label": "Voltage (V)",
+            "kind": "number"
+          },
+          {
+            "key": "p",
+            "label": "Power (W)",
+            "kind": "number"
+          }
+        ],
+        "instructions": [
+          "Use one row for each load: 0.10, 0.22, 0.50, 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10 kΩ. Enter the measured current and the voltage across that load in the same row.",
+          "Calculate power in watts as P = V × I(mA) / 1000. Do not multiply milliamperes by volts and label the result watts.",
+          "Record distance, active illuminated area, Voc, Isc and the illumination reading in the table conditions. Use the same current units throughout."
+        ],
+        "rows": 13,
+        "context": [
+          "Lamp distance (cm)",
+          "Active cell area (m²)",
+          "Voc (V)",
+          "Isc (mA)",
+          "Illuminance (lux)",
+          "Irradiance if measured (W/m²)"
+        ],
+        "plot": {
+          "x": "v",
+          "ys": [
+            "i",
+            "p"
+          ]
+        }
+      },
+      {
+        "id": "solar-series",
+        "title": "Table 3 · Cells in series",
+        "columns": [
+          {
+            "key": "r",
+            "label": "Resistance (kΩ)",
+            "kind": "number"
+          },
+          {
+            "key": "i",
+            "label": "Current (mA)",
+            "kind": "number"
+          },
+          {
+            "key": "v",
+            "label": "Voltage (V)",
+            "kind": "number"
+          },
+          {
+            "key": "p",
+            "label": "Power (W)",
+            "kind": "number"
+          }
+        ],
+        "instructions": [
+          "Use one row for each load: 0.10, 0.22, 0.50, 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10 kΩ. Enter the measured current and the voltage across that load in the same row.",
+          "Calculate power in watts as P = V × I(mA) / 1000. Do not multiply milliamperes by volts and label the result watts.",
+          "Record distance, active illuminated area, Voc, Isc and the illumination reading in the table conditions. Use the same current units throughout."
+        ],
+        "rows": 13,
+        "context": [
+          "Lamp distance (cm)",
+          "Active cell area (m²)",
+          "Voc (V)",
+          "Isc (mA)",
+          "Illuminance (lux)",
+          "Irradiance if measured (W/m²)"
+        ],
+        "plot": {
+          "x": "v",
+          "ys": [
+            "i",
+            "p"
+          ]
+        }
+      },
+      {
+        "id": "solar-parallel",
+        "title": "Table 4 · Cells in parallel",
+        "columns": [
+          {
+            "key": "r",
+            "label": "Resistance (kΩ)",
+            "kind": "number"
+          },
+          {
+            "key": "i",
+            "label": "Current (mA)",
+            "kind": "number"
+          },
+          {
+            "key": "v",
+            "label": "Voltage (V)",
+            "kind": "number"
+          },
+          {
+            "key": "p",
+            "label": "Power (W)",
+            "kind": "number"
+          }
+        ],
+        "instructions": [
+          "Use one row for each load: 0.10, 0.22, 0.50, 1, 2, 3, 4, 5, 6, 7, 8, 9 and 10 kΩ. Enter the measured current and the voltage across that load in the same row.",
+          "Calculate power in watts as P = V × I(mA) / 1000. Do not multiply milliamperes by volts and label the result watts.",
+          "Record distance, active illuminated area, Voc, Isc and the illumination reading in the table conditions. Use the same current units throughout."
+        ],
+        "rows": 13,
+        "context": [
+          "Lamp distance (cm)",
+          "Active cell area (m²)",
+          "Voc (V)",
+          "Isc (mA)",
+          "Illuminance (lux)",
+          "Irradiance if measured (W/m²)"
+        ],
+        "plot": {
+          "x": "v",
+          "ys": [
+            "i",
+            "p"
+          ]
+        }
+      },
+      {
+        "id": "solar-results",
+        "title": "Results summary · Each cell configuration",
+        "columns": [
+          {
+            "key": "distance",
+            "label": "Distance (m)",
+            "kind": "number"
+          },
+          {
+            "key": "power",
+            "label": "Maximum power Pmax (W)",
+            "kind": "number"
+          },
+          {
+            "key": "ff",
+            "label": "Fill factor FF",
+            "kind": "number"
+          },
+          {
+            "key": "efficiency",
+            "label": "Efficiency η (%)",
+            "kind": "number"
+          }
+        ],
+        "instructions": [
+          "Use a separate block for a single cell, cells in series and cells in parallel, as in the manual. Identify the configuration, active illuminated area and number of cells above each block.",
+          "After a complete I–V sweep, copy the actual distance in metres, select the largest calculated power, and calculate FF=Pmax/(Voc Isc).",
+          "Calculate efficiency only if irradiance in W/m² and illuminated area are known. If only lux is available, write not determined rather than substituting lux for irradiance."
+        ],
+        "rows": 4,
+        "context": [
+          "Configuration",
+          "Active illuminated area (m²)",
+          "Number of cells"
+        ],
+        "plot": null
+      }
+    ],
+    "steps": [
+      {
+        "title": "Set the cell and lamp geometry",
+        "text": "Start with one cell and a fixed, measurable lamp distance.",
+        "details": [
+          "With illumination off, put the cell face perpendicular to the lamp axis. Secure the lamp and cell so neither moves during a sweep.",
+          "Measure the separation consistently from the lamp reference point to the cell plane. Record the active cell dimensions and convert the area to m².",
+          "Prepare the 13 resistor values before switching on. The first three are 100 Ω, 220 Ω and 500 Ω; the rest are 1–10 kΩ."
+        ],
+        "tip": "Keep shadows, lamp angle and surrounding light unchanged while taking one set.",
+        "scene": "apparatus",
+        "labels": [
+          "5 W lamp → cell face",
+          "Measure lamp-to-cell separation",
+          "Keep the cell normal to the light"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/solar/step-01.svg"
+      },
+      {
+        "title": "Measure and record the illumination",
+        "text": "Measure the light at the position of the cell.",
+        "details": [
+          "Switch the lamp on and let its output settle. Place the lux sensor at the cell plane, facing the lamp, without changing the separation.",
+          "Read and record the lux value, then remove the lux meter so it cannot shade the cell. Leave the lamp on for the sweep.",
+          "If efficiency is required, obtain irradiance G in W/m² with a suitable calibrated measurement or an instructor-supplied conversion for this source. A lux reading alone is insufficient."
+        ],
+        "tip": "Record lux as lux; never enter it as irradiance in the efficiency formula.",
+        "scene": "illumination",
+        "labels": [
+          "Sensor at the same plane as the cell",
+          "Record lux, then remove the sensor",
+          "Irradiance G needs W/m²"
+        ],
+        "tableIds": [
+          "solar-a"
+        ],
+        "image": "/illustrations/solar/step-02.svg"
+      },
+      {
+        "title": "Measure the open-circuit voltage Voc",
+        "text": "Use the voltmeter with no external load connected.",
+        "details": [
+          "Disconnect the load and ammeter branch. Select DC voltage and put the red lead in the voltage socket and black lead in COM.",
+          "Connect the red probe to cell + and black to cell −. The high-resistance voltmeter is across the illuminated cell.",
+          "Wait for a stable reading and record Voc in volts in the conditions above Table 1."
+        ],
+        "tip": "An open circuit means no load current; it does not mean disconnecting the voltmeter.",
+        "scene": "open-circuit",
+        "labels": [
+          "Voltage mode / V socket",
+          "Red → cell +; black → cell −",
+          "Load branch disconnected"
+        ],
+        "tableIds": [
+          "solar-a"
+        ],
+        "image": "/illustrations/solar/step-03.svg"
+      },
+      {
+        "title": "Measure the short-circuit current Isc",
+        "text": "Briefly use the current meter directly across the small lab cell.",
+        "details": [
+          "Cover the cell while reconfiguring. Select a suitable DC-current range and current input socket; begin with a range that will not overload.",
+          "Connect the ammeter across the cell with the correct polarity. This intentionally forms the short-circuit path for Isc only.",
+          "Uncover briefly, read Isc, record its units, then cover the cell and remove the short-circuit connection. Return the voltage-meter lead to its V socket before any voltage measurement."
+        ],
+        "tip": "A current-mode meter must never be placed across a voltage supply. This step is only for the specified small solar cell.",
+        "scene": "short-circuit",
+        "labels": [
+          "Current mode / correct fused socket",
+          "Ammeter is the short-circuit path",
+          "Disconnect after recording Isc"
+        ],
+        "tableIds": [
+          "solar-a"
+        ],
+        "image": "/illustrations/solar/step-04.svg"
+      },
+      {
+        "title": "Wire the loaded measurement circuit",
+        "text": "Put the ammeter in series with the load and the voltmeter across the load.",
+        "details": [
+          "With the cell covered, connect cell + → ammeter red input → ammeter COM → load resistor → cell −.",
+          "Connect the voltmeter red input to the load end nearest the ammeter and voltmeter COM to the load end connected to cell −.",
+          "Check each breadboard node: an apparent connection across a centre trench may not be electrical continuity. Ask for a wiring check, then uncover the cell."
+        ],
+        "tip": "The ammeter carries the load current. The voltmeter measures the load voltage and must not be inserted in series.",
+        "scene": "circuit",
+        "labels": [
+          "Cell + → A → resistor → cell −",
+          "V is across the resistor",
+          "Inspect breadboard nodes before light-on"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/solar/step-05.svg"
+      },
+      {
+        "title": "Sweep all thirteen load resistances",
+        "text": "Take one voltage–current pair at every resistance.",
+        "details": [
+          "Start with 0.10 kΩ. Read load voltage and current after they settle; enter both on the same row of Table 1.",
+          "Cover the cell or switch off illumination before replacing each resistor. Continue with 0.22, 0.50 and 1–10 kΩ without moving the lamp or cell.",
+          "Calculate each row’s power as V×I/1000 when I is recorded in mA. Keep the measured pairs even if the trend is imperfect; repeat a suspicious reading rather than silently replacing it."
+        ],
+        "tip": "The load value changes; lamp distance and orientation do not.",
+        "scene": "record",
+        "labels": [
+          "0.10 → 0.22 → 0.50 → 1…10 kΩ",
+          "One row = one load setting",
+          "Power (W) = V × mA / 1000"
+        ],
+        "tableIds": [
+          "solar-a"
+        ],
+        "image": "/illustrations/solar/step-06.svg"
+      },
+      {
+        "title": "Plot I–V and P–V; find the operating point",
+        "text": "Use voltage on the horizontal axis for both plots.",
+        "details": [
+          "Plot current versus measured voltage. Add the separately measured endpoints (0, Isc) and (Voc, 0) on your lab graph if required.",
+          "Plot calculated power versus voltage with a separate vertical axis or a separate graph because current and power have different units.",
+          "Find the row with the largest power. Read Vm and Im from that row, then calculate FF. Calculate efficiency only if A and G are known."
+        ],
+        "tip": "Model curves show expected shape only; your notebook and export contain your own readings.",
+        "scene": "graph",
+        "labels": [
+          "I–V falls towards Voc",
+          "P–V peaks at Vm",
+          "Use the same row for Vm and Im"
+        ],
+        "tableIds": [
+          "solar-a"
+        ],
+        "image": "/illustrations/solar/step-07.svg"
+      },
+      {
+        "title": "Repeat at the second lamp distance",
+        "text": "Create an independent set of readings under the changed illumination.",
+        "details": [
+          "Move the lamp to a second distance specified by your instructor; measure and record the actual distance. The manual describes the second set as the least distance.",
+          "Remeasure illumination, Voc and Isc. Fill all rows of Table 2 using the same load sequence.",
+          "Calculate power, FF and efficiency where inputs are available. Compare conditions rather than assuming lamp distance alone gives a calibrated irradiance."
+        ],
+        "tip": "Do not reuse Table 1’s Voc, Isc or light reading for the new distance.",
+        "scene": "distance",
+        "labels": [
+          "Change distance; remeasure illumination",
+          "New Voc and Isc for this set",
+          "Keep Table 2 separate"
+        ],
+        "tableIds": [
+          "solar-b"
+        ],
+        "image": "/illustrations/solar/step-08.svg"
+      },
+      {
+        "title": "Connect cells in series and repeat",
+        "text": "Link the positive terminal of one cell to the negative terminal of the next.",
+        "details": [
+          "Cover all cells. For a three-cell chain, connect cell 1 − to cell 2 +, then cell 2 − to cell 3 +. The remaining free ends are output + at cell 1 and output − at cell 3.",
+          "Illuminate matched cells equally; one shaded cell can limit the entire chain. Connect the chain’s free outputs to the same ammeter/load circuit.",
+          "Remeasure Voc and Isc with correct meter configurations. Repeat the resistance sweep in Table 3 and calculate the power curve."
+        ],
+        "tip": "Series adds voltage; it does not add branch currents.",
+        "scene": "series",
+        "labels": [
+          "Connect unlike terminals internally",
+          "Free ends feed the load circuit",
+          "Equal illumination on every cell"
+        ],
+        "tableIds": [
+          "solar-series"
+        ],
+        "image": "/illustrations/solar/step-09.svg"
+      },
+      {
+        "title": "Connect cells in parallel and repeat",
+        "text": "Join all positive terminals together and all negative terminals together.",
+        "details": [
+          "Cover the cells. Remove the series links completely. Create one common positive node and one common negative node; never cross the two rails.",
+          "Connect the combined positive output to the ammeter/load path and the combined negative output to the load return. Use matched cells under comparable light.",
+          "Remeasure endpoints and fill Table 4. For an optional LED application, use a suitable current-limiting resistor and instructor-approved load; do not substitute an arbitrary appliance."
+        ],
+        "tip": "Parallel adds available current at approximately the voltage of one matched cell.",
+        "scene": "parallel",
+        "labels": [
+          "All + terminals share one rail",
+          "All − terminals share the return rail",
+          "No link directly between + and −"
+        ],
+        "tableIds": [
+          "solar-parallel"
+        ],
+        "image": "/illustrations/solar/step-10.svg"
+      }
+    ],
+    "models": [
+      {
+        "kind": "solar-iv",
+        "title": "Solar-cell I–V characteristic",
+        "description": "Current is largest at short circuit and approaches zero at Voc. Mark the measured maximum-power point.",
+        "image": "/illustrations/solar/model-1.svg"
+      },
+      {
+        "kind": "solar-power",
+        "title": "Power against voltage",
+        "description": "Power is zero at both ideal endpoints and has a maximum between them. Current and power need separate vertical scales.",
+        "image": "/illustrations/solar/model-2.svg"
+      }
+    ],
+    "connections": "Cell + → ammeter input → ammeter COM → load → cell −. Voltmeter V input goes to the positive load node and COM to the negative load node. For Voc, remove the load; for Isc, use the dedicated current-meter connection only.",
+    "notes": [],
+    "cover": "/illustrations/solar/step-01.svg",
+    "learning": [
+      "Electrical power",
+      "Maximum-power point",
+      "Fill factor"
+    ],
+    "questions": [],
+    "xLabel": "",
+    "yLabel": "",
+    "explanation": ""
+  },
+  {
+    "id": "planck",
+    "name": "Planck’s Constant using LEDs",
+    "manualNumber": 3,
+    "cat": "Semiconductors",
+    "sourcePages": "35–41 (PDF 38–44)",
+    "time": "Guided lab session",
+    "level": "Medium",
+    "hue": "from-amber-100 to-orange-200",
+    "description": "Measure forward I–V curves for different LEDs, extrapolate their barrier potentials, and estimate Planck’s constant directly and from the voltage–inverse-wavelength slope.",
+    "materials": [
+      "3 V regulated supply",
+      "LEDs of different known wavelengths",
+      "10–100 Ω fixed resistor",
+      "0–100 kΩ variable resistor",
+      "Two DC multimeters",
+      "Breadboard and leads"
+    ],
+    "safety": [
+      "Set the supply to 3 V with output off during wiring. Keep the fixed resistor in series at all times.",
+      "Do not exceed the instructor-approved current limit; the manual specifies below about 2.9 mA (2900 μA).",
+      "The manual’s 20 μA range cannot measure 2900 μA. Ask for a suitable protected range before starting; do not follow conflicting range instructions literally."
+    ],
+    "formulas": [
+      {
+        "label": "Per-LED estimate",
+        "expression": "h = e VB λ / c",
+        "notes": "Convert λ from nm to metres: λ(m) = λ(nm)×10⁻⁹. e = 1.602176634×10⁻¹⁹ C; c = 299792458 m/s. This is an approximate LED method."
+      },
+      {
+        "label": "Barrier potential from extrapolation",
+        "expression": "I ≈ aV + b  ⇒  VB = −b/a",
+        "notes": "Fit the selected high-current approximately straight portion and extend it to I=0; do not use the first visible glow as the graphical intercept."
+      },
+      {
+        "label": "Slope method",
+        "expression": "VB = M(1/λ) + b;  h = eM/c",
+        "notes": "For x in m⁻¹, M has units V·m. If x uses nm⁻¹, convert the fitted slope to V·m by multiplying by 10⁻⁹. Real LED offsets may give a nonzero intercept; do not force a perfect origin fit."
+      },
+      {
+        "label": "Mean direct value",
+        "expression": "h̄ = (h₁ + … + hN)/N",
+        "notes": "Use at least three LEDs. Compare to 6.62607015×10⁻³⁴ J·s, explaining wavelength and extrapolation uncertainty."
+      }
+    ],
+    "tables": [
+      {
+        "id": "led-iv",
+        "title": "Table 1 · Forward I–V readings",
+        "columns": [
+          {
+            "key": "colour",
+            "label": "LED / wavelength",
+            "kind": "text"
+          },
+          {
+            "key": "v",
+            "label": "LED voltage (V)",
+            "kind": "number"
+          },
+          {
+            "key": "i",
+            "label": "LED current (μA)",
+            "kind": "number"
+          }
+        ],
+        "instructions": [
+          "Repeat this table for each LED. Put its colour and actual supplied wavelength in the first column on every row, or repeat the same label down its block.",
+          "Enter measured LED voltage, not the 3 V supply setting. Enter current in μA. If an approved meter shows mA, convert consistently: 1 mA = 1000 μA.",
+          "Take more points in the upper approximately straight region, especially above half the safe maximum current. Do not exceed the current limit to make a prettier graph."
+        ],
+        "rows": 16,
+        "context": [],
+        "plot": {
+          "x": "v",
+          "ys": [
+            "i"
+          ],
+          "group": "colour"
+        }
+      },
+      {
+        "id": "led-h",
+        "title": "Table 2 · Barrier potential and Planck’s constant",
+        "columns": [
+          {
+            "key": "colour",
+            "label": "LED",
+            "kind": "text"
+          },
+          {
+            "key": "wavelength",
+            "label": "λ (nm)",
+            "kind": "number"
+          },
+          {
+            "key": "inverse",
+            "label": "1/λ (nm⁻¹)",
+            "kind": "number"
+          },
+          {
+            "key": "vb",
+            "label": "VB (V)",
+            "kind": "number"
+          },
+          {
+            "key": "h",
+            "label": "h (J·s)",
+            "kind": "number"
+          }
+        ],
+        "instructions": [
+          "Use one row per LED. The manual lists Blue 470 nm, Yellow 500 nm, Green 565 nm and Red 660 nm. Verify the actual LEDs or their labels; colour names alone are not wavelength calibration.",
+          "Calculate inverse wavelength as 1 divided by the nm value. Obtain VB from that LED’s own I–V extrapolation.",
+          "Calculate h with λ in metres. Average the direct estimates, then fit VB against inverse wavelength and convert the slope units before calculating h."
+        ],
+        "rows": 4,
+        "context": [],
+        "plot": {
+          "x": "inverse",
+          "ys": [
+            "vb"
+          ]
+        }
+      }
+    ],
+    "steps": [
+      {
+        "title": "Identify each LED and its polarity",
+        "text": "Record the actual wavelength and identify the LED’s anode and cathode.",
+        "details": [
+          "Keep the 3 V supply output off. Arrange the LEDs separately and label them with the supplied wavelength; do not infer wavelength from appearance alone.",
+          "For a conventional untrimmed LED, the longer leg often marks the anode and the flat rim often marks the cathode. Confirm against the actual component or datasheet; trimmed leads and packages can differ.",
+          "Prepare a fixed 10–100 Ω resistor and the variable resistor. Start with high variable resistance so current is limited when power is applied."
+        ],
+        "tip": "The manual’s Yellow 500 nm assignment should be checked against the LED supplied in your lab.",
+        "scene": "apparatus",
+        "labels": [
+          "Label λ for each LED",
+          "Confirm A and K markings",
+          "Supply OFF; resistance high"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/planck/step-01.svg"
+      },
+      {
+        "title": "Build the protected series path",
+        "text": "Wire the supply, current meter, resistors and forward-biased LED in one loop.",
+        "details": [
+          "Connect supply + → ammeter input → fixed resistor → LED anode. Connect the LED cathode through the variable resistor back to supply −. The two series resistors may exchange position without changing their protective role.",
+          "Use the variable resistor’s wiper and one end terminal as a rheostat. Confirm which pair gives a continuous adjustable resistance; do not leave a floating wiper as your only protection.",
+          "Check that no breadboard rail bypasses the fixed resistor or shorts the LED. Ask the instructor to approve the completed circuit."
+        ],
+        "tip": "Use marked terminals; the visual is a functional connection map, not a guessed breadboard pin layout.",
+        "scene": "circuit",
+        "labels": [
+          "+3 V → A → fixed R → LED A",
+          "LED K → variable R → supply −",
+          "Fixed resistor stays in series"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/planck/step-02.svg"
+      },
+      {
+        "title": "Connect the voltmeter and set safe meter ranges",
+        "text": "Measure the LED voltage in parallel while current passes through the series meter.",
+        "details": [
+          "Connect voltmeter V input to LED anode and COM to cathode. Select DC volts; the manual suggests a 20 V range.",
+          "Set the series current meter to an instructor-approved range that safely covers the intended μA readings up to the stated limit. Verify its input socket and fuse.",
+          "Resolve the conflicting 20 μA / 2900 μA instructions before enabling power. Choose the range while the supply is off and use one consistent reporting unit for the dataset."
+        ],
+        "tip": "The voltmeter is across the LED alone, not across both LED and resistor.",
+        "scene": "meters",
+        "labels": [
+          "V red → anode; COM → cathode",
+          "Current meter is in series",
+          "Resolve μA range before power-on"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/planck/step-03.svg"
+      },
+      {
+        "title": "Take the first forward I–V sweep",
+        "text": "Increase forward drive slowly from the high-resistance starting position.",
+        "details": [
+          "Enable the fixed 3 V supply. Adjust the variable resistance in small steps and read the actual voltage across the LED.",
+          "At every stable setting, record voltage and current together in Table 1. The LED colour/wavelength label identifies which curve a row belongs to.",
+          "Add closely spaced points in the upper approximately straight region without exceeding 2900 μA or the lower component-specific safe limit. If current rises too quickly, reduce drive and stop."
+        ],
+        "tip": "Do not jump straight to low resistance; the diode current is very sensitive to voltage.",
+        "scene": "sweep",
+        "labels": [
+          "Keep the supply at 3 V",
+          "Read LED V and series current together",
+          "More readings in upper safe region"
+        ],
+        "tableIds": [
+          "led-iv"
+        ],
+        "image": "/illustrations/planck/step-04.svg"
+      },
+      {
+        "title": "Extract the barrier potential from the I–V graph",
+        "text": "Plot current vertically against LED voltage horizontally.",
+        "details": [
+          "Select the high-current portion that is approximately straight over your measured range. Mark the points selected for the fit in your lab record.",
+          "Extend that straight line back to the horizontal voltage axis, where I=0. Read this voltage as VB.",
+          "Record VB for this LED. This operational graphical intercept is an approximate method and need not equal a fundamental junction barrier exactly."
+        ],
+        "tip": "Do not draw a tangent to an arbitrary point or use the fixed supply voltage as VB.",
+        "scene": "graph",
+        "labels": [
+          "Fit the measured upper segment",
+          "Extend to I = 0",
+          "X intercept is VB"
+        ],
+        "tableIds": [
+          "led-iv",
+          "led-h"
+        ],
+        "image": "/illustrations/planck/step-05.svg"
+      },
+      {
+        "title": "Repeat for at least three LED wavelengths",
+        "text": "Switch off before replacing the LED and reset the variable resistance high.",
+        "details": [
+          "Remove the first LED with power off. Install the next LED in forward bias and confirm the parallel voltmeter remains across it.",
+          "Repeat the sweep and extract a new VB for each LED. Preserve separate colour/wavelength labels so curves are not joined across different components.",
+          "Complete at least three LEDs. The manual’s summary has four wavelength rows; use all four if they are supplied and identified."
+        ],
+        "tip": "Use the same fitting approach and safe current window for each LED.",
+        "scene": "repeat",
+        "labels": [
+          "Power OFF to exchange LEDs",
+          "Reset variable resistance high",
+          "Separate curve for each wavelength"
+        ],
+        "tableIds": [
+          "led-iv",
+          "led-h"
+        ],
+        "image": "/illustrations/planck/step-06.svg"
+      },
+      {
+        "title": "Fill the wavelength and direct-h summary",
+        "text": "Complete one row per LED in Table 2.",
+        "details": [
+          "Copy the actual wavelength in nm. Calculate 1/λ using that numeric nm value and label it nm⁻¹.",
+          "Copy VB from the LED’s extrapolated graph. Convert λ to metres before evaluating h = eVBλ/c.",
+          "Write h in J·s with scientific notation. Average the individual h values; do not average voltages first when wavelengths differ."
+        ],
+        "tip": "470 nm is 470×10⁻⁹ m, not 470 m.",
+        "scene": "table",
+        "labels": [
+          "One row per LED",
+          "λ metres in the direct formula",
+          "Average the individual h values"
+        ],
+        "tableIds": [
+          "led-h"
+        ],
+        "image": "/illustrations/planck/step-07.svg"
+      },
+      {
+        "title": "Calculate h from the inverse-wavelength graph",
+        "text": "Plot VB against 1/λ and obtain a fitted slope.",
+        "details": [
+          "Use inverse wavelength on X and VB on Y. Choose two well-separated points on the fitted line to calculate its slope, not necessarily two raw data points.",
+          "If X is in nm⁻¹, multiply the slope by 10⁻⁹ to express it in V·m, then evaluate h=eM/c.",
+          "Report both the mean direct estimate and the slope estimate with units. Discuss measured deviations and do not force all readings to lie on the ideal line."
+        ],
+        "tip": "The model is a guide to axes and extrapolation; it does not supply your result.",
+        "scene": "summary",
+        "labels": [
+          "VB on Y; 1/λ on X",
+          "Convert slope units",
+          "Report direct and slope estimates"
+        ],
+        "tableIds": [
+          "led-h"
+        ],
+        "image": "/illustrations/planck/step-08.svg"
+      }
+    ],
+    "models": [
+      {
+        "kind": "led-iv",
+        "title": "LED I–V and extrapolated VB",
+        "description": "The dashed extension of a selected upper segment meets the voltage axis at VB.",
+        "image": "/illustrations/planck/model-1.svg"
+      },
+      {
+        "kind": "led-h",
+        "title": "VB versus inverse wavelength",
+        "description": "Use the fitted slope and correct inverse-wavelength units. An ideal trend is shown, not measured LED data.",
+        "image": "/illustrations/planck/model-2.svg"
+      }
+    ],
+    "connections": "Supply + → current meter → fixed resistor → LED anode → LED cathode → variable resistor → supply −. Voltmeter V and COM connect to the LED anode and cathode respectively.",
+    "notes": [],
+    "cover": "/illustrations/planck/step-01.svg",
+    "learning": [
+      "Per-LED estimate",
+      "Barrier potential from extrapolation",
+      "Slope method"
+    ],
+    "questions": [],
+    "xLabel": "",
+    "yLabel": "",
+    "explanation": ""
+  },
+  {
+    "id": "tunnelling",
+    "name": "Quantum Tunnelling",
+    "manualNumber": 4,
+    "cat": "Quantum Physics",
+    "sourcePages": "42–49 (PDF 45–52)",
+    "time": "Guided lab session",
+    "level": "Hard",
+    "hue": "from-indigo-100 to-violet-200",
+    "description": "Study transmission through a finite rectangular barrier by varying particle energy, barrier height and width. Compare simulated probability with the analytical expression.",
+    "materials": [
+      "Browser simulator on this page, or the instructor’s Python notebook",
+      "PC with a modern browser",
+      "For the supplied notebook: Python, NumPy, SciPy and SymPy"
+    ],
+    "safety": [
+      "This is a numerical experiment; no physical voltage barrier is wired.",
+      "Keep the mass and units fixed when comparing runs. Never mix electron-volts with joules or ångströms with metres in one calculation."
+    ],
+    "formulas": [
+      {
+        "label": "Barrier definition",
+        "expression": "V(x)=0 for x<0 and x>a; V(x)=V₀ for 0≤x≤a",
+        "notes": "The leads on both sides have equal potential, so their wave numbers match and T=|t|²."
+      },
+      {
+        "label": "Sub-barrier transmission (0<E<V₀)",
+        "expression": "T = [1 + V₀² sinh²(κa) / (4E(V₀−E))]⁻¹",
+        "notes": "Convert energies to joules and width to metres when calculating the decay parameter. The dimensionless energy ratio may use consistent eV units."
+      },
+      {
+        "label": "Above-barrier transmission (E>V₀)",
+        "expression": "T = [1 + V₀² sin²(qa) / (4E(E−V₀))]⁻¹",
+        "notes": "This extends the sub-barrier expression to energies above the barrier; use consistent SI units when calculating the internal wave number."
+      },
+      {
+        "label": "At the barrier top",
+        "expression": "T(E=V₀) = [1 + mV₀a²/(2ℏ²)]⁻¹",
+        "notes": "Use the limiting expression at the barrier top rather than dividing by a vanishing energy difference. The reduced Planck constant is defined above."
+      },
+      {
+        "label": "Amplitude and probability",
+        "expression": "T = |t|²; |t| = √T; ln(T) uses the natural log",
+        "notes": "For a complex amplitude, include both real and imaginary components when calculating its squared magnitude. A plotted real part of a wavefunction is not its transmission probability."
+      }
+    ],
+    "tables": [
+      {
+        "id": "tunnel-energy-a",
+        "title": "Energy sweep · Parameter set 1",
+        "columns": [
+          {
+            "key": "e",
+            "label": "E (eV)",
+            "kind": "number"
+          },
+          {
+            "key": "t",
+            "label": "Amplitude t",
+            "kind": "text"
+          },
+          {
+            "key": "observed",
+            "label": "T observed",
+            "kind": "number"
+          },
+          {
+            "key": "calculated",
+            "label": "T calculated",
+            "kind": "number"
+          }
+        ],
+        "instructions": [
+          "Hold V₀ and a fixed; change only E for up to 15 readings. Record both fixed parameters above the table.",
+          "Copy the transmitted amplitude from the supplied notebook and calculate |t|². In the browser tool only the magnitude |t| is displayed; do not invent a complex phase.",
+          "Evaluate the analytical T with the same mass, energy and width. Both T columns are dimensionless."
+        ],
+        "rows": 15,
+        "context": [
+          "V₀ (eV)",
+          "a (Å)",
+          "Particle mass (kg)"
+        ],
+        "plot": {
+          "x": "e",
+          "ys": [
+            "observed",
+            "calculated"
+          ]
+        }
+      },
+      {
+        "id": "tunnel-energy-b",
+        "title": "Energy sweep · Parameter set 2",
+        "columns": [
+          {
+            "key": "e",
+            "label": "E (eV)",
+            "kind": "number"
+          },
+          {
+            "key": "t",
+            "label": "Amplitude t",
+            "kind": "text"
+          },
+          {
+            "key": "observed",
+            "label": "T observed",
+            "kind": "number"
+          },
+          {
+            "key": "calculated",
+            "label": "T calculated",
+            "kind": "number"
+          }
+        ],
+        "instructions": [
+          "Use a new fixed width or height and repeat the energy sweep. Keep this set distinct from set 1.",
+          "Record E, amplitude, |t|² and calculated T in each row with the same conventions."
+        ],
+        "rows": 15,
+        "context": [
+          "V₀ (eV)",
+          "a (Å)",
+          "Particle mass (kg)"
+        ],
+        "plot": {
+          "x": "e",
+          "ys": [
+            "observed",
+            "calculated"
+          ]
+        }
+      },
+      {
+        "id": "tunnel-width-a",
+        "title": "Width sweep · Parameter set 1",
+        "columns": [
+          {
+            "key": "a",
+            "label": "Width a (Å)",
+            "kind": "number"
+          },
+          {
+            "key": "t",
+            "label": "Amplitude t",
+            "kind": "text"
+          },
+          {
+            "key": "observed",
+            "label": "T observed",
+            "kind": "number"
+          },
+          {
+            "key": "calculated",
+            "label": "T calculated",
+            "kind": "number"
+          }
+        ],
+        "instructions": [
+          "Hold E and V₀ fixed; vary a only. The manual’s first width table says Energy in its row heading, but width is the independent variable for this sweep.",
+          "Enter the actual width in ångströms, transmitted amplitude and both probabilities."
+        ],
+        "rows": 15,
+        "context": [
+          "E (eV)",
+          "V₀ (eV)",
+          "Particle mass (kg)"
+        ],
+        "plot": {
+          "x": "a",
+          "ys": [
+            "observed",
+            "calculated"
+          ]
+        }
+      },
+      {
+        "id": "tunnel-width-b",
+        "title": "Width sweep · Parameter set 2 and ln(T)",
+        "columns": [
+          {
+            "key": "a",
+            "label": "Width a (Å)",
+            "kind": "number"
+          },
+          {
+            "key": "t",
+            "label": "Amplitude t",
+            "kind": "text"
+          },
+          {
+            "key": "observed",
+            "label": "T observed",
+            "kind": "number"
+          },
+          {
+            "key": "calculated",
+            "label": "T calculated",
+            "kind": "number"
+          },
+          {
+            "key": "log",
+            "label": "ln(T)",
+            "kind": "number"
+          }
+        ],
+        "instructions": [
+          "Repeat at a second fixed parameter set. Calculate the natural logarithm only for T>0.",
+          "If a simulator displays zero because of numerical underflow, record that limitation and do not claim ln(0) is a finite number."
+        ],
+        "rows": 15,
+        "context": [
+          "E (eV)",
+          "V₀ (eV)",
+          "Particle mass (kg)"
+        ],
+        "plot": {
+          "x": "a",
+          "ys": [
+            "log"
+          ]
+        }
+      }
+    ],
+    "steps": [
+      {
+        "title": "Open the simulator and identify its variables",
+        "text": "Use the browser tool below or open the notebook supplied by the instructor.",
+        "details": [
+          "The manual refers to a supplied notebook but does not include its code. The local browser tool implements the rectangular-barrier formula for an electron so the parameter study can still be performed.",
+          "Identify E (particle energy), V₀ (barrier height) and a (barrier width). Check eV and Å labels before changing inputs.",
+          "For a different particle, use the instructor’s notebook and record its mass; the browser tool here fixes the electron mass."
+        ],
+        "tip": "Analytical browser outputs are calculated values, not independent measurements.",
+        "scene": "apparatus",
+        "labels": [
+          "Electron mass fixed in browser tool",
+          "E and V₀ in eV; a in Å",
+          "No physical apparatus to wire"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/tunnelling/step-01.svg"
+      },
+      {
+        "title": "Define a sub-barrier reference case",
+        "text": "Choose positive E, V₀ and width with E<V₀.",
+        "details": [
+          "Choose positive particle energy below the barrier height and a positive barrier width, using parameters agreed with your instructor.",
+          "Run the model and record the actual chosen parameters in the conditions above the first energy table.",
+          "Locate the barrier entrance x=0 and exit x=a. In the sub-barrier region the wavefunction has an evanescent contribution; it is not identically zero inside a finite barrier."
+        ],
+        "tip": "Hold two variables constant when testing the effect of the third.",
+        "scene": "barrier",
+        "labels": [
+          "Region I: incoming + reflected",
+          "Region II: width a, height V₀",
+          "Region III: transmitted wave"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/tunnelling/step-02.svg"
+      },
+      {
+        "title": "Distinguish amplitude from transmission probability",
+        "text": "Read t or its magnitude before calculating T.",
+        "details": [
+          "If the supplied program prints a complex amplitude u+iv, record that amplitude, then calculate T=u²+v².",
+          "If using the browser model, record the displayed |t| and square it to get T; the browser deliberately does not claim to display the complex phase.",
+          "Confirm 0≤T≤1 for this real finite barrier with equal potentials on both sides. Investigate a value outside that range as a unit or interpretation error."
+        ],
+        "tip": "Do not square just Re(t) when the amplitude is complex.",
+        "scene": "amplitude",
+        "labels": [
+          "t may be complex",
+          "T = Re(t)² + Im(t)²",
+          "Browser displays |t| = √T"
+        ],
+        "tableIds": [
+          "tunnel-energy-a"
+        ],
+        "image": "/illustrations/tunnelling/step-03.svg"
+      },
+      {
+        "title": "Sweep energy at fixed barrier parameters",
+        "text": "Take up to fifteen energy readings without changing a or V₀.",
+        "details": [
+          "Increase E in a consistent range chosen with your instructor. Record actual energy and amplitude for each run, not the slider’s visual position.",
+          "Calculate observed |t|² from the notebook and analytical T separately. If using one analytical browser tool, label both derived quantities honestly; they are not independent verification.",
+          "Approach E=V₀ with the appropriate limit. If sweeping above V₀, use the oscillatory above-barrier expression rather than a square root of a negative number."
+        ],
+        "tip": "A finite barrier allows nonzero sub-barrier transmission; above-barrier transmission can still show reflection.",
+        "scene": "energy-sweep",
+        "labels": [
+          "Fix V₀ and a",
+          "Change E only",
+          "Use the correct formula at E≈V₀"
+        ],
+        "tableIds": [
+          "tunnel-energy-a"
+        ],
+        "image": "/illustrations/tunnelling/step-04.svg"
+      },
+      {
+        "title": "Repeat the energy sweep with a new barrier",
+        "text": "Create the second energy dataset.",
+        "details": [
+          "Change one fixed barrier parameter, such as a, while keeping the other parameter the same for a clean comparison.",
+          "Write the new fixed values above energy set 2. Repeat comparable E values and record t, T and the analytical result.",
+          "Plot both sets against E with separate legends so the barrier change is visible. Do not merge them into one undifferentiated curve."
+        ],
+        "tip": "Compare at common E values whenever possible.",
+        "scene": "compare",
+        "labels": [
+          "New a or V₀ → new dataset",
+          "Record fixed values first",
+          "Compare like-for-like energies"
+        ],
+        "tableIds": [
+          "tunnel-energy-b"
+        ],
+        "image": "/illustrations/tunnelling/step-05.svg"
+      },
+      {
+        "title": "Sweep width at fixed E and V₀",
+        "text": "Study how transmission changes as the barrier becomes thicker.",
+        "details": [
+          "Choose a positive E below V₀ and keep both fixed. Change a only, using Å consistently in your record.",
+          "Convert Å to metres in the analytical calculation: 1 Å=10⁻¹⁰ m. Record transmitted amplitude and T for each width.",
+          "For sufficiently thick sub-barrier barriers, expect approximately exponential attenuation with width. Retain actual computed values even when very small."
+        ],
+        "tip": "The width-sweep row heading should be Width a, despite the first manual table’s Energy label.",
+        "scene": "width-sweep",
+        "labels": [
+          "E and V₀ fixed",
+          "Widen a only",
+          "Convert Å → m in κa"
+        ],
+        "tableIds": [
+          "tunnel-width-a"
+        ],
+        "image": "/illustrations/tunnelling/step-06.svg"
+      },
+      {
+        "title": "Repeat the width sweep and calculate ln(T)",
+        "text": "Use the second width set to examine attenuation.",
+        "details": [
+          "Choose a second fixed E or V₀ and enter the conditions. Repeat the range of widths.",
+          "Calculate ln(T) using the natural logarithm, not log base 10. Leave it undefined if T is reported as exact zero due to underflow.",
+          "Plot T versus a and ln(T) versus a. An approximately straight ln(T) region supports exponential decay but the exact rectangular-barrier formula is not globally a simple straight line."
+        ],
+        "tip": "Do not round tiny probabilities to zero before taking their logarithm.",
+        "scene": "log-plot",
+        "labels": [
+          "Natural logarithm ln",
+          "Keep tiny T in scientific notation",
+          "Label each fixed E,V₀ set"
+        ],
+        "tableIds": [
+          "tunnel-width-b"
+        ],
+        "image": "/illustrations/tunnelling/step-07.svg"
+      },
+      {
+        "title": "Compare the parameter trends",
+        "text": "Summarise the trends visible in your own datasets.",
+        "details": [
+          "Compare energy sweeps at fixed barrier parameters and width sweeps at fixed E,V₀. State exactly which variable changed in each comparison.",
+          "Discuss nonzero transmission below V₀, increased attenuation for thicker barriers and any above-barrier resonances if explored.",
+          "If observed and analytical values came from the same browser equation, say so explicitly rather than describing their agreement as an independent experimental test."
+        ],
+        "tip": "The simulator is an ideal one-dimensional finite-barrier model.",
+        "scene": "summary",
+        "labels": [
+          "Finite barrier → possible transmission",
+          "Thicker barrier → greater attenuation below V₀",
+          "Separate model calculation from observation"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/tunnelling/step-08.svg"
+      }
+    ],
+    "models": [
+      {
+        "kind": "tunnel-energy",
+        "title": "Transmission against E",
+        "description": "Dimensionless T remains between zero and one; the barrier-top value is finite.",
+        "image": "/illustrations/tunnelling/model-1.svg"
+      },
+      {
+        "kind": "tunnel-width",
+        "title": "Transmission against barrier width",
+        "description": "Sub-barrier transmission decreases as width increases.",
+        "image": "/illustrations/tunnelling/model-2.svg"
+      },
+      {
+        "kind": "tunnel-log",
+        "title": "Natural log of transmission against width",
+        "description": "For thick sub-barrier barriers ln(T) approaches a straight decreasing trend; the exact model can curve at smaller widths.",
+        "image": "/illustrations/tunnelling/model-3.svg"
+      }
+    ],
+    "connections": null,
+    "notes": [],
+    "cover": "/illustrations/tunnelling/step-01.svg",
+    "learning": [
+      "Barrier definition",
+      "Sub-barrier transmission (0<E<V₀)",
+      "Above-barrier transmission (E>V₀)"
+    ],
+    "questions": [],
+    "xLabel": "",
+    "yLabel": "",
+    "explanation": ""
+  },
+  {
+    "id": "photodiode",
+    "name": "Photodiode I–V Characteristics",
+    "manualNumber": 6,
+    "cat": "Semiconductors",
+    "sourcePages": "53–56 (PDF 56–59)",
+    "time": "Guided lab session",
+    "level": "Medium",
+    "hue": "from-amber-100 to-orange-200",
+    "description": "Measure reverse current in darkness and at controlled illumination, then compare current as the source distance and reverse bias change.",
+    "materials": [
+      "Photodiode with identified A/K terminals",
+      "Regulated DC supply",
+      "0–100 μA microammeter",
+      "0–10 V DC voltmeter",
+      "Series protective resistor",
+      "LED lamp, ruler and fixed holders",
+      "Opaque light shield",
+      "Breadboard and leads"
+    ],
+    "safety": [
+      "Use the manual’s measurement range of 0–5 V reverse bias, within the actual device rating. A 0–30 V supply is not permission to apply 30 V.",
+      "Switch the supply output off before changing connections; confirm photodiode pinout from its marking or datasheet.",
+      "Avoid overloading the μA meter and keep the optical geometry fixed within each sweep."
+    ],
+    "formulas": [
+      {
+        "label": "Photocurrent",
+        "expression": "Iph = Iillum − ID",
+        "notes": "Subtract dark current measured at the same reverse voltage. Use one consistent sign convention; tables may report magnitudes of reverse currents."
+      },
+      {
+        "label": "Responsivity",
+        "expression": "R = Iph / Popt (A/W)",
+        "notes": "Requires measured optical power incident on the active area, not lamp electrical power or distance alone. Convert μA to A."
+      },
+      {
+        "label": "Relative increase",
+        "expression": "% change = 100 (Iillum − ID) / ID",
+        "notes": "Undefined if ID=0. A very small dark-current denominator gives a large, uncertain percentage."
+      },
+      {
+        "label": "Distance dependence",
+        "expression": "For an ideal point source: illumination ∝ 1/r²",
+        "notes": "A qualitative comparison only when lamp geometry and alignment approximate the assumptions. Do not present distance as a calibrated optical-power measurement."
+      }
+    ],
+    "tables": [
+      {
+        "id": "pd-dark",
+        "title": "Table 1 · Dark reverse current",
+        "columns": [
+          {
+            "key": "v",
+            "label": "Reverse voltage (V)",
+            "kind": "number"
+          },
+          {
+            "key": "i",
+            "label": "Dark current (μA)",
+            "kind": "number"
+          }
+        ],
+        "instructions": [
+          "Shield the photodiode and keep the lamp off. Enter one reverse-voltage setting from 0 to 5 V and the corresponding dark-current reading per row.",
+          "Record magnitudes if that is the lab convention; do not silently change signs between dark and illuminated sets. Zero is a valid reading."
+        ],
+        "rows": 11,
+        "context": [],
+        "plot": {
+          "x": "v",
+          "ys": [
+            "i"
+          ]
+        }
+      },
+      {
+        "id": "pd-light",
+        "title": "Table 2 · Illuminated I–V at 10 cm and 15 cm",
+        "columns": [
+          {
+            "key": "distance",
+            "label": "Distance (cm)",
+            "kind": "number"
+          },
+          {
+            "key": "v",
+            "label": "Reverse voltage (V)",
+            "kind": "number"
+          },
+          {
+            "key": "i",
+            "label": "Illuminated current (μA)",
+            "kind": "number"
+          },
+          {
+            "key": "dark",
+            "label": "Matching ID (μA)",
+            "kind": "number"
+          },
+          {
+            "key": "photo",
+            "label": "Iph (μA)",
+            "kind": "number"
+          }
+        ],
+        "instructions": [
+          "Make one block of readings at 10 cm and another at 15 cm. Sweep the same 0–5 V settings for each block.",
+          "Record the actual illuminated current from the meter. Copy ID from Table 1 at the matching voltage and calculate Iph=Iillum−ID; the meter does not subtract dark current automatically."
+        ],
+        "rows": 22,
+        "context": [],
+        "plot": {
+          "x": "v",
+          "ys": [
+            "i"
+          ],
+          "group": "distance"
+        }
+      },
+      {
+        "id": "pd-distance",
+        "title": "Table 3 · Distance sweeps at fixed reverse bias",
+        "columns": [
+          {
+            "key": "bias",
+            "label": "Fixed bias (V)",
+            "kind": "number"
+          },
+          {
+            "key": "distance",
+            "label": "Distance (cm)",
+            "kind": "number"
+          },
+          {
+            "key": "i",
+            "label": "Illuminated current (μA)",
+            "kind": "number"
+          },
+          {
+            "key": "dark",
+            "label": "Matching ID (μA)",
+            "kind": "number"
+          },
+          {
+            "key": "photo",
+            "label": "Iph (μA)",
+            "kind": "number"
+          }
+        ],
+        "instructions": [
+          "Use separate four-row blocks for 1 V, 2 V and 3 V as in the manual’s table. Within each block measure at 5, 10, 15 and 20 cm.",
+          "Keep the selected reverse bias unchanged while moving the light source. Record the measured voltage, distance and current; subtract ID at that bias.",
+          "For a distance sweep, graph photocurrent versus distance (or versus 1/r² for an explicitly justified comparison), not an I–V curve with voltage held fixed."
+        ],
+        "rows": 12,
+        "context": [],
+        "plot": {
+          "x": "distance",
+          "ys": [
+            "photo"
+          ],
+          "group": "bias"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "title": "Identify the photodiode terminals",
+        "text": "Reverse bias requires the cathode to be more positive than the anode.",
+        "details": [
+          "Read the actual photodiode marking or datasheet to identify K (cathode) and A (anode). Do not infer pinout from lead length alone.",
+          "With output off, set the supply to zero and position the lamp so its distance to the active face can be measured.",
+          "Prepare the opaque cover for the dark-current sweep and keep the active window clean."
+        ],
+        "tip": "The key rule is K at higher potential than A; follow that rule if the source drawing’s polarity labels look inconsistent.",
+        "scene": "apparatus",
+        "labels": [
+          "Identify K and A from the device",
+          "Reverse bias: K more positive",
+          "Prepare an opaque light shield"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/photodiode/step-01.svg"
+      },
+      {
+        "title": "Connect the reverse-biased measuring circuit",
+        "text": "Use a series current meter and a voltmeter across the diode.",
+        "details": [
+          "Connect supply + through the protective resistor and microammeter to photodiode K. Connect photodiode A back to supply −.",
+          "Connect voltmeter V input to K and COM to A. It now reads the reverse-voltage magnitude. The μA meter remains in the series path.",
+          "Check meter range, fuse and device reverse-voltage rating with the instructor before power is enabled. The component terminals in the drawing are functional labels, not package pin numbers."
+        ],
+        "tip": "A voltmeter across K–A and an ammeter in series serve different purposes.",
+        "scene": "circuit",
+        "labels": [
+          "Supply + → R → μA → K",
+          "A → supply −",
+          "Voltmeter across K (+) and A (−)"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/photodiode/step-02.svg"
+      },
+      {
+        "title": "Record the dark I–V sweep",
+        "text": "Cover the photodiode and leave the light source off.",
+        "details": [
+          "Shield the detector from ambient light without disturbing its wiring. Start at 0 V reverse bias.",
+          "Increase the reverse-voltage magnitude in small steps up to 5 V, or the lower approved device limit. Wait for each reading to settle.",
+          "Record actual voltage and dark current ID in Table 1. Do not replace a near-zero reading with an assumed theoretical value."
+        ],
+        "tip": "Keep the shield in place throughout the dark sweep.",
+        "scene": "dark",
+        "labels": [
+          "Lamp OFF + opaque detector cover",
+          "Sweep reverse bias 0–5 V",
+          "Record ID at every voltage"
+        ],
+        "tableIds": [
+          "pd-dark"
+        ],
+        "image": "/illustrations/photodiode/step-03.svg"
+      },
+      {
+        "title": "Fix the lamp at 10 cm and illuminate",
+        "text": "Remove the shield and control the source geometry.",
+        "details": [
+          "Set the lamp-to-active-face distance to 10 cm as specified in the manual’s table. Align the lamp with the active area.",
+          "Switch the lamp on and allow its output to stabilise. Keep ambient light and alignment constant during the sweep.",
+          "Restart at 0 V and check the current is within the meter range before proceeding."
+        ],
+        "tip": "Moving the detector to read a scale changes illumination; secure both holders.",
+        "scene": "illumination",
+        "labels": [
+          "10 cm from source to active face",
+          "Shield removed; lamp ON",
+          "Hold geometry fixed"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/photodiode/step-04.svg"
+      },
+      {
+        "title": "Sweep illuminated reverse voltage at two distances",
+        "text": "Repeat the dark-sweep voltage settings under illumination.",
+        "details": [
+          "At 10 cm, sweep the approved 0–5 V range and enter Iillum and actual voltage for each row.",
+          "Move the source to 15 cm, keeping its orientation the same, then repeat the same voltage settings in a second labelled block.",
+          "For each reading, subtract the matching dark current ID to obtain Iph. Do not compare an illuminated 3 V reading to a dark 1 V reading."
+        ],
+        "tip": "Table 2 stores total measured current and the separately calculated photocurrent.",
+        "scene": "sweep",
+        "labels": [
+          "Dataset 1: 10 cm",
+          "Dataset 2: 15 cm",
+          "Iph = Iillum − ID at same V"
+        ],
+        "tableIds": [
+          "pd-light"
+        ],
+        "image": "/illustrations/photodiode/step-05.svg"
+      },
+      {
+        "title": "Sweep source distance at fixed reverse bias",
+        "text": "Use the table’s 1 V, 2 V and 3 V blocks.",
+        "details": [
+          "Set the reverse voltage to 1 V. Measure current at source distances 5, 10, 15 and 20 cm while leaving that bias fixed.",
+          "Repeat the four distances at 2 V and then 3 V. Check the actual reverse voltage after every adjustment.",
+          "Record bias, distance, total illuminated current and matching ID in Table 3; calculate photocurrent."
+        ],
+        "tip": "Do not increase supply voltage to compensate for lower light at greater distance.",
+        "scene": "distance",
+        "labels": [
+          "Fixed bias: 1, 2, then 3 V",
+          "At each bias: 5, 10, 15, 20 cm",
+          "Keep lamp orientation unchanged"
+        ],
+        "tableIds": [
+          "pd-distance"
+        ],
+        "image": "/illustrations/photodiode/step-06.svg"
+      },
+      {
+        "title": "Plot the correct independent variable",
+        "text": "Use separate graphs for voltage sweeps and distance sweeps.",
+        "details": [
+          "Plot reverse-current magnitude against reverse-voltage magnitude for the dark, 10 cm and 15 cm sets, clearly labelling each series.",
+          "For Table 3, plot Iph against distance with separate curves for the fixed-bias values. Use a 1/r² horizontal axis only if your source geometry justifies it.",
+          "Calculate responsivity only if optical power at the detector was measured. Treat a percentage change with ID=0 as undefined."
+        ],
+        "tip": "A fixed-voltage distance sweep is not an I–V curve even though the manual repeats that phrase.",
+        "scene": "graph",
+        "labels": [
+          "I–V: X is reverse voltage",
+          "Distance sweep: X is source distance",
+          "Keep current sign convention visible"
+        ],
+        "tableIds": [
+          "pd-dark",
+          "pd-light",
+          "pd-distance"
+        ],
+        "image": "/illustrations/photodiode/step-07.svg"
+      },
+      {
+        "title": "Finish the observation record",
+        "text": "State which conditions changed and which stayed fixed.",
+        "details": [
+          "Compare current under darkness and illumination at the same voltage. Explain whether stronger illumination increased the reverse-current magnitude.",
+          "Compare distances within one fixed-bias block and identify alignment or ambient-light limitations.",
+          "Return the voltage to zero, switch the output off and cover or store the photodiode as instructed."
+        ],
+        "tip": "Do not claim a calibrated intensity or responsivity from distance alone.",
+        "scene": "summary",
+        "labels": [
+          "Compare at matched voltage",
+          "Record ambient-light limitations",
+          "Zero output before disconnecting"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/photodiode/step-08.svg"
+      }
+    ],
+    "models": [
+      {
+        "kind": "pd-iv",
+        "title": "Dark and illuminated reverse I–V",
+        "description": "Current magnitudes are used here. Illuminated curves sit above dark current, with stronger light giving more current.",
+        "image": "/illustrations/photodiode/model-1.svg"
+      },
+      {
+        "kind": "pd-distance",
+        "title": "Photocurrent against source distance",
+        "description": "An illustrative decreasing trend; the actual geometry determines the quantitative dependence.",
+        "image": "/illustrations/photodiode/model-2.svg"
+      }
+    ],
+    "connections": "Supply + → protective R → μA meter → cathode K. Anode A → supply −. Voltmeter V → K, COM → A. Lamp illuminates the active window without electrical contact.",
+    "notes": [],
+    "cover": "/illustrations/photodiode/step-01.svg",
+    "learning": [
+      "Photocurrent",
+      "Responsivity",
+      "Relative increase"
+    ],
+    "questions": [],
+    "xLabel": "",
+    "yLabel": "",
+    "explanation": ""
+  },
+  {
+    "id": "electron",
+    "name": "Electron Diffraction",
+    "manualNumber": 7,
+    "cat": "Quantum Physics",
+    "sourcePages": "57–62 (PDF 60–65)",
+    "time": "Guided lab session",
+    "level": "Hard",
+    "hue": "from-indigo-100 to-violet-200",
+    "description": "Observe graphite diffraction rings, measure their diameters, and compare wavelengths from ring geometry with the de Broglie prediction.",
+    "materials": [
+      "Electron diffraction tube and approved holder",
+      "Matched high-voltage supply and safety leads",
+      "Heater supply specified for the actual tube",
+      "Vernier caliper or approved non-contact measuring aid",
+      "Tube-specific instructions and instructor supervision"
+    ],
+    "safety": [
+      "Kilovolt apparatus: only the instructor or authorised lab staff should wire, inspect or alter the high-voltage and heater connections.",
+      "Keep covers and safety leads in place; never touch live tube terminals or attempt rewiring while energised. Switch off and follow the lab’s discharge procedure before any adjustment.",
+      "Handle the evacuated glass tube carefully. Do not press a caliper against the glass or stare at a bright central spot for long periods."
+    ],
+    "formulas": [
+      {
+        "label": "de Broglie wavelength",
+        "expression": "λdB = h / √(2me e U)",
+        "notes": "Use accelerating voltage U in volts, not the numeric kV reading. me = 9.1093837×10⁻³¹ kg. This is the nonrelativistic comparison used by the manual."
+      },
+      {
+        "label": "Ring geometry",
+        "expression": "tan(2θ) = D/(2L); θ = ½ arctan[D/(2L)]",
+        "notes": "D is the full ring diameter and L the graphite-to-screen distance. The manual gives L=135 mm; verify the actual apparatus."
+      },
+      {
+        "label": "Bragg wavelength",
+        "expression": "λB = 2d sinθ  (first order)",
+        "notes": "For small angles λB≈dD/(2L). Use consistent length units and state which ring and lattice spacing are paired."
+      },
+      {
+        "label": "Ring-spacing assignment",
+        "expression": "Inner ring: d≈0.213 nm; outer ring: d≈0.123 nm",
+        "notes": "For the same λ, the smaller d produces the larger angle/ring. Confirm these graphite spacings with the actual tube instructions; the manual’s single outer-diameter d label is ambiguous."
+      },
+      {
+        "label": "Electron kinetic energy",
+        "expression": "K = eU (J) = U (eV)",
+        "notes": "A 4 kV accelerating voltage corresponds to about 4000 eV = 4 keV. Do not put 4 directly into a formula requiring volts."
+      }
+    ],
+    "tables": [
+      {
+        "id": "electron-rings",
+        "title": "Ring measurements and wavelength comparison",
+        "columns": [
+          {
+            "key": "u",
+            "label": "Accelerating voltage (kV)",
+            "kind": "number"
+          },
+          {
+            "key": "ring",
+            "label": "Ring / d (nm)",
+            "kind": "text"
+          },
+          {
+            "key": "msr",
+            "label": "MSR (mm)",
+            "kind": "number"
+          },
+          {
+            "key": "vsc",
+            "label": "Vernier contribution (mm)",
+            "kind": "number"
+          },
+          {
+            "key": "d",
+            "label": "Diameter D (mm)",
+            "kind": "number"
+          },
+          {
+            "key": "tan",
+            "label": "D/(2L)",
+            "kind": "number"
+          },
+          {
+            "key": "theta",
+            "label": "θ (rad)",
+            "kind": "number"
+          },
+          {
+            "key": "bragg",
+            "label": "λB (m)",
+            "kind": "number"
+          },
+          {
+            "key": "db",
+            "label": "λdB (m)",
+            "kind": "number"
+          },
+          {
+            "key": "energy",
+            "label": "K (eV)",
+            "kind": "number"
+          }
+        ],
+        "instructions": [
+          "Use two rows for each voltage: one inner ring and one outer ring. Identify the associated d in the Ring column; do not use one spacing for both rings.",
+          "If using a vernier, record MSR and the already-converted vernier contribution (coinciding division × least count). Diameter = MSR + contribution + any signed zero correction. Record the zero correction in the conditions.",
+          "Measure the full diameter through the centre, not the radius. If the lab measures inner and outer edges of one broad ring, average those edge diameters and state that convention.",
+          "Calculate D/(2L) with D,L in the same units. Then θ=½ arctan(D/2L), λB=2d sinθ, and λdB with U(kV)×1000. Use radians for trigonometry and metres for the final wavelengths."
+        ],
+        "rows": 6,
+        "context": [
+          "L, target to screen (mm)",
+          "Vernier least count (mm)",
+          "Signed zero correction (mm)",
+          "Approved voltage settings"
+        ],
+        "plot": {
+          "x": "u",
+          "ys": [
+            "d"
+          ],
+          "group": "ring"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "title": "Have the instructor check the tube connections",
+        "text": "Treat the physical-connection drawing as an identification map, not a DIY high-voltage wiring instruction.",
+        "details": [
+          "Identify the heater circuit, accelerating-voltage circuit, tube holder and screen while all outputs are off.",
+          "Ask the instructor to connect the actual model using its marked heater and anode/cathode terminals and manufacturer instructions. The manual’s small drawing does not establish universal pin numbers.",
+          "Check that protective covers, safety cables and the measuring position are ready. Record the actual target-to-screen distance if it differs from 135 mm."
+        ],
+        "tip": "Do not infer socket positions from the appearance of another model.",
+        "scene": "connections",
+        "labels": [
+          "Instructor-only HV setup",
+          "Separate heater and accelerating circuits",
+          "Confirm L for the actual tube"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/electron/step-01.svg"
+      },
+      {
+        "title": "Warm the electron source",
+        "text": "Apply only the heater setting specified for the actual apparatus.",
+        "details": [
+          "The instructor enables the heater while accelerating voltage is at zero. Do not choose a heater voltage from the high-voltage scale.",
+          "Wait about one minute, as stated by the manual, or the tube’s specified warm-up time for thermal stability.",
+          "Keep the high-voltage output disabled until the instructor confirms the tube is ready."
+        ],
+        "tip": "The heater supply is a separate low-voltage circuit; it must never receive the accelerating voltage.",
+        "scene": "heater",
+        "labels": [
+          "Correct heater supply only",
+          "Wait about one minute",
+          "Accelerating voltage remains zero"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/electron/step-02.svg"
+      },
+      {
+        "title": "Observe the rings at an approved voltage",
+        "text": "The manual begins at 4 kV; the instructor sets the actual safe value.",
+        "details": [
+          "After the wiring check and warm-up, the instructor applies the approved accelerating voltage, nominally 4 kV in the manual.",
+          "Dim surrounding light enough to see two concentric rings around the undeflected central beam without changing electrical connections.",
+          "Identify the smaller inner ring and larger outer ring. Avoid confusing a broad ring edge with a second ring."
+        ],
+        "tip": "Do not turn voltage beyond the tube rating to obtain brighter rings.",
+        "scene": "rings",
+        "labels": [
+          "Central undeflected spot",
+          "Inner and outer diffraction rings",
+          "Nominal manual start: 4 kV"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/electron/step-03.svg"
+      },
+      {
+        "title": "Measure both ring diameters",
+        "text": "Measure across the centre without loading the glass screen.",
+        "details": [
+          "Use the approved caliper or non-contact scale to span each complete ring. Keep the measuring line through the central spot.",
+          "For a vernier reading, note the main-scale reading and coinciding division × least count. Apply the signed zero correction recorded above the table.",
+          "Record both rings at the same voltage before changing U. If a ring is broad, repeat the diameter measurement or use the lab’s specified edge-averaging method."
+        ],
+        "tip": "Diameter D is twice the radius; confusing them changes the inferred wavelength by roughly a factor of two.",
+        "scene": "measure",
+        "labels": [
+          "Measure full D through centre",
+          "Record MSR + vernier contribution",
+          "Do not press against the glass"
+        ],
+        "tableIds": [
+          "electron-rings"
+        ],
+        "image": "/illustrations/electron/step-04.svg"
+      },
+      {
+        "title": "Repeat for different accelerating voltages",
+        "text": "Ask the instructor to choose safe nearby settings.",
+        "details": [
+          "The manual says to change by “0.5 V” while working at kilovolts; treat this as a unit inconsistency and confirm the intended increment, commonly 0.5 kV, with the instructor.",
+          "At each approved U, allow the rings to stabilise and measure both diameters using the same method.",
+          "Keep the heater setting and measuring geometry unchanged. Record the actual accelerating voltage in kV for every pair of rows."
+        ],
+        "tip": "No automatic voltage sequence is prescribed by this website; the tube’s limits and instructor’s approval govern it.",
+        "scene": "voltage",
+        "labels": [
+          "Confirm increment units",
+          "Two ring rows at every U",
+          "Lower U should widen rings"
+        ],
+        "tableIds": [
+          "electron-rings"
+        ],
+        "image": "/illustrations/electron/step-05.svg"
+      },
+      {
+        "title": "Calculate the Bragg wavelength for each ring",
+        "text": "Use the ring’s own lattice spacing and measured diameter.",
+        "details": [
+          "Convert d from nm to m. Pair the inner ring with the verified larger spacing and outer ring with the verified smaller spacing.",
+          "Calculate θ=½ arctan[D/(2L)]. D and L can both be in mm inside the ratio.",
+          "Use λB=2d sinθ for the exact geometry within this model; also compare the small-angle approximation dD/(2L) if requested."
+        ],
+        "tip": "The scattering angle is 2θ; using it directly as θ in Bragg’s law doubles the angle.",
+        "scene": "geometry",
+        "labels": [
+          "tan(2θ) = D/(2L)",
+          "Bragg uses θ, not 2θ",
+          "λB = 2d sinθ"
+        ],
+        "tableIds": [
+          "electron-rings"
+        ],
+        "image": "/illustrations/electron/step-06.svg"
+      },
+      {
+        "title": "Calculate de Broglie wavelength and kinetic energy",
+        "text": "Convert the accelerating voltage to volts before calculation.",
+        "details": [
+          "For every voltage setting evaluate λdB=h/√(2me e U) using U=1000×U(kV).",
+          "Calculate K=eU in joules or K=U in electron-volts, clearly labelling the chosen unit. Both rings at the same U have the same de Broglie wavelength.",
+          "Compare λB from the two rings with λdB. A discrepancy may come from ring measurement, L, d assignment, voltage calibration or the model approximation."
+        ],
+        "tip": "Do not average wavelengths from different voltages into a single result without stating the voltage dependence.",
+        "scene": "table",
+        "labels": [
+          "kV × 1000 → V",
+          "Same U → same λdB for both rings",
+          "K(eV) equals U(V)"
+        ],
+        "tableIds": [
+          "electron-rings"
+        ],
+        "image": "/illustrations/electron/step-07.svg"
+      },
+      {
+        "title": "Compare the trend and shut down safely",
+        "text": "Check whether increasing accelerating voltage makes rings smaller.",
+        "details": [
+          "Plot D against U with a separate series for each ring. For a linearised check, plot D against 1/√U using one consistent voltage unit.",
+          "Summarise the wavelength comparisons at each U, rather than claiming exact agreement from the ideal model.",
+          "Ask the instructor to return accelerating voltage to zero, switch off in the approved order and discharge the apparatus before any leads are touched."
+        ],
+        "tip": "A model graph is a shape reference, not a substitute for measured ring diameters.",
+        "scene": "graph",
+        "labels": [
+          "Expected D ∝ 1/√U",
+          "Compare both rings at each U",
+          "Instructor-controlled shutdown"
+        ],
+        "tableIds": [
+          "electron-rings"
+        ],
+        "image": "/illustrations/electron/step-08.svg"
+      }
+    ],
+    "models": [
+      {
+        "kind": "electron",
+        "title": "Ring diameter versus accelerating voltage",
+        "description": "Both ring diameters decrease as accelerating voltage increases; the outer ring remains larger.",
+        "image": "/illustrations/electron/model-1.svg"
+      },
+      {
+        "kind": "electron-linear",
+        "title": "Linearised electron-diffraction graph",
+        "description": "D against 1/√U is approximately linear in the small-angle, nonrelativistic model.",
+        "image": "/illustrations/electron/model-2.svg"
+      }
+    ],
+    "connections": "Identification only: a dedicated heater pair warms the cathode; an isolated accelerating supply establishes anode-to-cathode potential. Exact terminals, ratings and discharge procedure are apparatus-specific and must be handled by the instructor.",
+    "notes": [
+      "Voltage increment and ring-spacing ambiguities in the manual are explicitly flagged. The labelled diagrams do not prescribe high-voltage socket wiring."
+    ],
+    "cover": "/illustrations/electron/step-01.svg",
+    "learning": [
+      "de Broglie wavelength",
+      "Ring geometry",
+      "Bragg wavelength"
+    ],
+    "questions": [],
+    "xLabel": "",
+    "yLabel": "",
+    "explanation": ""
+  },
+  {
+    "id": "single-slit",
+    "name": "Single-Slit Diffraction & Uncertainty",
+    "manualNumber": 8,
+    "cat": "Optics",
+    "sourcePages": "63–71 (PDF 66–74)",
+    "time": "Guided lab session",
+    "level": "Medium",
+    "hue": "from-sky-100 to-blue-200",
+    "description": "Scan a single-slit diffraction pattern, infer slit width from the minima, and compare the transverse momentum spread for different slits.",
+    "materials": [
+      "Laser source and approved power supply",
+      "Optical rail and kinematic laser holder",
+      "Single-slit cells and holder",
+      "Pinhole photodetector",
+      "Translation stage with micrometer",
+      "Detector current readout",
+      "Distance scale"
+    ],
+    "safety": [
+      "Never look into the laser beam or a specular reflection. Keep the beam away from eye level and use the lab’s beam stop.",
+      "Align only under instructor supervision. Turn the laser off before inserting or moving components into the beam.",
+      "Do not point the beam across the room or at another person; avoid reflective jewellery near the optical path."
+    ],
+    "formulas": [
+      {
+        "label": "Position of diffraction minima",
+        "expression": "d sinθm = mλ; θm = arctan(am/D)",
+        "notes": "d is slit width; am is distance from central maximum to the mth minimum; D is slit-to-detector separation."
+      },
+      {
+        "label": "Infer slit width",
+        "expression": "d = mλ / sin[arctan(am/D)]",
+        "notes": "For the stated laser λ=650 nm, confirm the actual label. Convert all lengths to metres before reporting d in m, or apply an explicit conversion to μm."
+      },
+      {
+        "label": "Transverse momentum scale",
+        "expression": "p = h/λ; Δpy ≈ (h/λ) sinθ₁",
+        "notes": "θ₁ is the first-minimum angle. This is the manual’s characteristic spread, not a measured standard deviation."
+      },
+      {
+        "label": "Position-spread scale",
+        "expression": "Δy ≈ d; Δy Δpy ≈ h",
+        "notes": "The first-minimum/aperture-width construction gives a characteristic product. It is not an equality measurement of the standard-deviation bound σyσp ≥ ℏ/2."
+      },
+      {
+        "label": "Dimensionless check",
+        "expression": "Q = (d/λ) sin[arctan(a₁/D)] ≈ 1",
+        "notes": "If d was calculated from the same first minimum, Q=1 is algebraic, not an independent verification. Stronger evidence is a narrower independently known slit giving a broader pattern."
+      }
+    ],
+    "tables": [
+      {
+        "id": "slit-scan",
+        "title": "Micrometer position versus detector current",
+        "columns": [
+          {
+            "key": "slit",
+            "label": "Slit label",
+            "kind": "text"
+          },
+          {
+            "key": "x",
+            "label": "Micrometer x (mm)",
+            "kind": "number"
+          },
+          {
+            "key": "i",
+            "label": "Output current (μA)",
+            "kind": "number"
+          }
+        ],
+        "instructions": [
+          "Use a separately labelled block for every slit. Scan from one side of the pattern to the other and enter the actual micrometer position and corresponding stable current.",
+          "Use finer spacing near the central peak and the first minima. Keep laser power, detector range and slit–detector distance fixed within a scan.",
+          "Find the centre x0 and minima x−m,x+m from the plotted profile; subtract a dark/background reading if your lab requires it and record that convention."
+        ],
+        "rows": 20,
+        "context": [
+          "Slit label",
+          "Slit-to-detector D (mm)",
+          "Laser λ (nm)",
+          "Micrometer least count (mm)"
+        ],
+        "plot": {
+          "x": "x",
+          "ys": [
+            "i"
+          ],
+          "group": "slit"
+        }
+      },
+      {
+        "id": "slit-width",
+        "title": "Slit-width calculation",
+        "columns": [
+          {
+            "key": "slit",
+            "label": "Slit label",
+            "kind": "text"
+          },
+          {
+            "key": "m",
+            "label": "Order m",
+            "kind": "number"
+          },
+          {
+            "key": "D",
+            "label": "D (mm)",
+            "kind": "number"
+          },
+          {
+            "key": "a",
+            "label": "am from centre (mm)",
+            "kind": "number"
+          },
+          {
+            "key": "theta",
+            "label": "θm (rad)",
+            "kind": "number"
+          },
+          {
+            "key": "sin",
+            "label": "sin θm",
+            "kind": "number"
+          },
+          {
+            "key": "d",
+            "label": "Slit width d (μm)",
+            "kind": "number"
+          }
+        ],
+        "instructions": [
+          "For each order, calculate am=|xm−x0|. If both sides are visible, use am=(x+m−x−m)/2 and record that symmetric convention. Do not use the full central-maximum width as a₁.",
+          "Calculate θm=arctan(am/D), then d=mλ/sinθm. Average the slit widths from multiple orders or repeated observations of the same slit, not across different slits."
+        ],
+        "rows": 8,
+        "context": [
+          "λ (nm)",
+          "Minimum-location method"
+        ],
+        "plot": null
+      },
+      {
+        "id": "slit-uncertainty",
+        "title": "Uncertainty comparison for different slits",
+        "columns": [
+          {
+            "key": "slit",
+            "label": "Slit label",
+            "kind": "text"
+          },
+          {
+            "key": "d",
+            "label": "d (μm)",
+            "kind": "number"
+          },
+          {
+            "key": "D",
+            "label": "D (mm)",
+            "kind": "number"
+          },
+          {
+            "key": "a",
+            "label": "First minimum a₁ (mm)",
+            "kind": "number"
+          },
+          {
+            "key": "theta",
+            "label": "θ₁ (rad)",
+            "kind": "number"
+          },
+          {
+            "key": "dp",
+            "label": "Δpy (kg·m/s)",
+            "kind": "number"
+          },
+          {
+            "key": "q",
+            "label": "Q = d sinθ₁/λ",
+            "kind": "number"
+          }
+        ],
+        "instructions": [
+          "Use one row per slit. Use the first minimum only (m=1) in the momentum-spread expression.",
+          "Convert d from μm to m and λ from nm to m. Calculate Δpy=(h/λ)sinθ₁ and the dimensionless Q.",
+          "State whether d was independently known or derived from the same diffraction data. This determines whether Q is an independent comparison or an identity."
+        ],
+        "rows": 4,
+        "context": [
+          "λ (nm)",
+          "Source of slit-width value"
+        ],
+        "plot": null
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mount the laser on the rail",
+        "text": "Secure the kinematic holder before enabling the beam.",
+        "details": [
+          "With laser power off, fix the laser holder at one end of the optical rail and insert the module securely.",
+          "Identify the tilt controls and the approved beam direction. Set a beam stop at the detector end and keep the path clear.",
+          "Connect the module to its approved low-voltage driver; do not improvise its electrical supply."
+        ],
+        "tip": "The optical axis should remain below eye level and terminate safely.",
+        "scene": "laser-mount",
+        "labels": [
+          "Laser OFF during mounting",
+          "Secure kinematic holder",
+          "Beam ends at detector / beam stop"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/single-slit/step-01.svg"
+      },
+      {
+        "title": "Mount and connect the detector",
+        "text": "Place the pinhole detector on the translation stage at the opposite end.",
+        "details": [
+          "Secure the translation stage to the rail and mount the photodetector so its pinhole faces the laser.",
+          "Connect the detector output to its matching current/readout unit. This is a detector-to-readout cable, not a wire to the laser driver.",
+          "Set a suitable current range and note the micrometer least count. Leave the slit holder out while establishing alignment."
+        ],
+        "tip": "A detector may look aligned from the side while the beam misses its pinhole.",
+        "scene": "detector",
+        "labels": [
+          "Pinhole faces laser",
+          "Translation stage scans sideways",
+          "Detector cable → current readout"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/single-slit/step-02.svg"
+      },
+      {
+        "title": "Align the direct beam to the pinhole",
+        "text": "Use maximum detector output as the alignment indicator.",
+        "details": [
+          "Under supervision, enable the laser and detector readout with the beam safely terminated.",
+          "Adjust the laser holder’s kinematic controls so the beam lands centrally on the pinhole. Use the current maximum and approved viewing aid, never your eye in the beam.",
+          "Once aligned, secure the mounts. Turn the laser off before inserting the slit holder."
+        ],
+        "tip": "A large detector current is useful for alignment, but avoid detector saturation.",
+        "scene": "align",
+        "labels": [
+          "No slit during initial alignment",
+          "Centre beam on the pinhole",
+          "Maximise readout without saturation"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/single-slit/step-03.svg"
+      },
+      {
+        "title": "Insert and align the single slit",
+        "text": "Put the slit holder between laser and detector.",
+        "details": [
+          "With the laser off, secure the slit holder to the rail between the existing mounts. Insert the chosen labelled single-slit cell.",
+          "Set the narrow opening vertical for a horizontal detector scan. Centre the opening on the optical axis.",
+          "Enable the beam under supervision and verify that the transmitted diffracted light reaches the detector scan plane."
+        ],
+        "tip": "Record the slit label now; a new slit needs a new labelled scan.",
+        "scene": "slit",
+        "labels": [
+          "Laser → vertical slit → detector",
+          "Slit opening centred on beam",
+          "Horizontal scan perpendicular to slit"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/single-slit/step-04.svg"
+      },
+      {
+        "title": "Measure the slit-to-detector distance",
+        "text": "Use the slit plane and detector plane as the reference points.",
+        "details": [
+          "Measure D from the slit opening plane to the detector pinhole/measurement plane, not from the laser module.",
+          "Record D in mm above the scan table and keep it fixed while scanning one slit.",
+          "Read and record the actual laser wavelength. The manual uses 650 nm; use a different calibrated label only if that is your supplied apparatus."
+        ],
+        "tip": "D controls the inferred slit width; measuring from the wrong component creates a systematic error.",
+        "scene": "distance",
+        "labels": [
+          "D starts at the slit plane",
+          "D ends at the detector plane",
+          "Record actual λ; manual uses 650 nm"
+        ],
+        "tableIds": [
+          "slit-scan"
+        ],
+        "image": "/illustrations/single-slit/step-05.svg"
+      },
+      {
+        "title": "Scan the complete diffraction profile",
+        "text": "Move the detector across the pattern using the micrometer.",
+        "details": [
+          "Start on one side of the central peak and progress steadily to the other side. Approach settings consistently to reduce backlash.",
+          "At every position, wait for the reading to settle and record micrometer x and detector current on the same row. Use smaller position increments near the first minima.",
+          "Continue far enough to identify the central maximum and at least the first minima on both sides; include higher-order minima if clearly resolved."
+        ],
+        "tip": "Keep the detector scan perpendicular to the optical axis; do not move the slit during the scan.",
+        "scene": "scan",
+        "labels": [
+          "Record x and current together",
+          "Fine spacing at first minima",
+          "Scan both sides of the centre"
+        ],
+        "tableIds": [
+          "slit-scan"
+        ],
+        "image": "/illustrations/single-slit/step-06.svg"
+      },
+      {
+        "title": "Locate the centre and diffraction minima",
+        "text": "Plot detector current against micrometer position.",
+        "details": [
+          "Identify x0 at the central maximum and x−m,x+m at the chosen dark minima. If background is significant, account for it consistently.",
+          "Calculate am from the centre to one minimum, or half the separation of symmetric minima. For the first minimum, full central width W=x+1−x−1 gives a₁=W/2.",
+          "Record the order m and am in the slit-width table. Do not substitute a side maximum for a minimum."
+        ],
+        "tip": "The first minimum has m=1; the central peak is not a minimum of order zero.",
+        "scene": "graph",
+        "labels": [
+          "x0 is central maximum",
+          "a₁ = half the central width",
+          "Use minima, not side peaks"
+        ],
+        "tableIds": [
+          "slit-width"
+        ],
+        "image": "/illustrations/single-slit/step-07.svg"
+      },
+      {
+        "title": "Calculate and average the slit width",
+        "text": "Apply the single-slit minimum condition with consistent units.",
+        "details": [
+          "Compute θm=arctan(am/D), then sinθm. Use radians for calculations and retain more digits than you finally report.",
+          "Calculate d=mλ/sinθm and convert the final value to μm for the table. A ratio am/D may use mm/mm, but λ and d must share compatible units.",
+          "Average estimates belonging to the same slit and discuss spread. Repeat a doubtful minimum location rather than forcing all widths to match."
+        ],
+        "tip": "Do not average widths from different slit cells into one physical slit width.",
+        "scene": "table",
+        "labels": [
+          "θm = arctan(am/D)",
+          "d = mλ / sinθm",
+          "Average within one slit only"
+        ],
+        "tableIds": [
+          "slit-width"
+        ],
+        "image": "/illustrations/single-slit/step-08.svg"
+      },
+      {
+        "title": "Repeat with different slits and estimate momentum spread",
+        "text": "Compare the first-minimum angle between labelled slit cells.",
+        "details": [
+          "Turn the laser off before changing the slit. Realign as needed and record a new labelled scan and width calculation for each cell.",
+          "For each slit use m=1, compute Δpy=(h/λ)sinθ₁ and compare it with d. Narrower slits should give broader angular patterns and a larger characteristic momentum spread.",
+          "Compute Q=(d/λ)sinθ₁, stating whether d was independently measured. If d came from the same a₁, Q is unity by construction."
+        ],
+        "tip": "This supports the uncertainty trade-off; it does not directly measure σyσp or prove a strict equality to h.",
+        "scene": "uncertainty",
+        "labels": [
+          "Narrower slit → broader pattern",
+          "First minimum for Δpy",
+          "Mark independent versus inferred d"
+        ],
+        "tableIds": [
+          "slit-uncertainty"
+        ],
+        "image": "/illustrations/single-slit/step-09.svg"
+      },
+      {
+        "title": "Complete the comparison and power down",
+        "text": "Record the observed trade-off without overstating the test.",
+        "details": [
+          "Summarise each slit’s width estimate, pattern width and momentum-spread scale. Identify measurement resolution, background and alignment limitations.",
+          "State the distinction between the manual’s characteristic ΔyΔpy≈h construction and the standard-deviation uncertainty bound.",
+          "Disable the laser, switch off readout and driver, and leave mounts in the condition requested by the instructor."
+        ],
+        "tip": "Do not leave an unattended beam energised.",
+        "scene": "summary",
+        "labels": [
+          "Record width and momentum trend",
+          "State the measurement convention",
+          "Laser OFF before dismantling"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/single-slit/step-10.svg"
+      }
+    ],
+    "models": [
+      {
+        "kind": "slit",
+        "title": "Single-slit detector profile",
+        "description": "A broad central maximum lies between the first minima; am is measured from its centre, not across its full width.",
+        "image": "/illustrations/single-slit/model-1.svg"
+      },
+      {
+        "kind": "slit-compare",
+        "title": "Two slit widths at the same detector distance",
+        "description": "A narrower slit gives a wider diffraction pattern under the same wavelength and geometry.",
+        "image": "/illustrations/single-slit/model-2.svg"
+      }
+    ],
+    "connections": "Optical path: laser → single slit → pinhole detector on lateral translation stage. Electrical paths are separate: approved laser driver → laser module; detector → matching current readout. The optical rail is not an electrical series circuit.",
+    "notes": [],
+    "cover": "/illustrations/single-slit/step-01.svg",
+    "learning": [
+      "Position of diffraction minima",
+      "Infer slit width",
+      "Transverse momentum scale"
+    ],
+    "questions": [],
+    "xLabel": "",
+    "yLabel": "",
+    "explanation": ""
+  },
+  {
+    "id": "single-qubit",
+    "name": "Single Qubit",
+    "manualNumber": "9A",
+    "cat": "Quantum Physics",
+    "sourcePages": "72–78 (PDF 75–81)",
+    "time": "Guided lab session",
+    "level": "Medium",
+    "hue": "from-indigo-100 to-violet-200",
+    "description": "Prepare pure one-qubit states on the Bloch sphere and examine Pauli X, Y, Z and Hadamard gates while keeping amplitude, phase and probability distinct.",
+    "materials": [
+      "Built-in single-qubit simulator",
+      "Or instructor’s Python 3 / Qiskit / Qiskit-Aer / Matplotlib notebook",
+      "Observation record for state vectors and angles"
+    ],
+    "safety": [
+      "This is a statevector simulation, not a physical quantum processor.",
+      "Use radians and preserve complex phases in your observation table. Global phase does not change observable predictions."
+    ],
+    "formulas": [
+      {
+        "label": "State and normalisation",
+        "expression": "|ψ⟩ = α|0⟩ + β|1⟩; |α|²+|β|²=1",
+        "notes": "The norm squared is 1, not α+β=1. Probabilities are |α|² and |β|²."
+      },
+      {
+        "label": "Bloch parameterisation",
+        "expression": "α=cos(θ/2); β=e^(iφ) sin(θ/2)",
+        "notes": "Use the usual 0≤θ≤π convention after removing global phase. The manual also lists negative θ inputs; those still define valid states and may be converted to equivalent standard angles."
+      },
+      {
+        "label": "Bloch coordinates",
+        "expression": "x=sinθ cosφ; y=sinθ sinφ; z=cosθ",
+        "notes": "A pure state has a unit Bloch-vector length. At the poles, φ does not locate a distinct physical state."
+      },
+      {
+        "label": "Pauli gates",
+        "expression": "X[α,β]=[β,α]; Y[α,β]=[−iβ,iα]; Z[α,β]=[α,−β]",
+        "notes": "X and Y interchange computational-basis probabilities; Z changes relative phase without changing those probabilities."
+      },
+      {
+        "label": "Hadamard gate",
+        "expression": "H[α,β] = [(α+β)/√2, (α−β)/√2]",
+        "notes": "Apply every gate to the same original state when completing comparison columns. X²=Y²=Z²=H²=I."
+      }
+    ],
+    "tables": [
+      {
+        "id": "single-bloch",
+        "title": "Part A · Bloch-sphere observations",
+        "columns": [
+          {
+            "key": "theta",
+            "label": "θ (rad)",
+            "kind": "number"
+          },
+          {
+            "key": "phi",
+            "label": "φ (rad)",
+            "kind": "number"
+          },
+          {
+            "key": "state",
+            "label": "State vector [α,β]",
+            "kind": "text"
+          },
+          {
+            "key": "norm",
+            "label": "Norm squared",
+            "kind": "number"
+          },
+          {
+            "key": "remarks",
+            "label": "Position / observations",
+            "kind": "text"
+          }
+        ],
+        "instructions": [
+          "Begin with the manual’s inputs: (π/2, π/2), (π/2, 0), (−π/2, 0) and (−π/2, 0). The last two are repeated in the printed table; you may retain the repeat or label an instructor-chosen additional case.",
+          "Copy both complex amplitudes, calculate |α|²+|β|², and describe the Bloch-vector direction. For numeric angle fields enter 1.570796… for π/2.",
+          "Add basis and cardinal-axis states as required. Distinguish a state vector from measurement probabilities."
+        ],
+        "rows": 10,
+        "context": [],
+        "plot": null
+      },
+      {
+        "id": "single-pauli",
+        "title": "Part B · Pauli-gate comparison",
+        "columns": [
+          {
+            "key": "theta",
+            "label": "θ (rad)",
+            "kind": "number"
+          },
+          {
+            "key": "phi",
+            "label": "φ (rad)",
+            "kind": "number"
+          },
+          {
+            "key": "input",
+            "label": "Input |ψ⟩",
+            "kind": "text"
+          },
+          {
+            "key": "x",
+            "label": "X|ψ⟩",
+            "kind": "text"
+          },
+          {
+            "key": "y",
+            "label": "Y|ψ⟩",
+            "kind": "text"
+          },
+          {
+            "key": "z",
+            "label": "Z|ψ⟩",
+            "kind": "text"
+          }
+        ],
+        "instructions": [
+          "For each row, prepare the input once. Compute X, Y and Z separately from that input, not as X then Y then Z in sequence.",
+          "The printed starting states include (|0⟩+|1⟩)/√2; |0⟩/2−√3|1⟩/2; |0⟩/2−i√3|1⟩/2; and |0⟩/2+i√3|1⟩/2. Extract θ,φ before entering them in the simulator.",
+          "Keep signs and factors of i. Equivalent states may differ by a common global phase; say when that is the comparison you are making."
+        ],
+        "rows": 10,
+        "context": [],
+        "plot": null
+      },
+      {
+        "id": "single-h",
+        "title": "Hadamard-gate observations",
+        "columns": [
+          {
+            "key": "theta",
+            "label": "θ (rad)",
+            "kind": "number"
+          },
+          {
+            "key": "phi",
+            "label": "φ (rad)",
+            "kind": "number"
+          },
+          {
+            "key": "input",
+            "label": "Input |ψ⟩",
+            "kind": "text"
+          },
+          {
+            "key": "output",
+            "label": "H|ψ⟩",
+            "kind": "text"
+          }
+        ],
+        "instructions": [
+          "Use a fresh copy of each input state. Record both input and H output with complex amplitudes.",
+          "Include |0⟩, |1⟩, |+⟩ and |−⟩ to see that H maps basis states to superpositions and maps those superpositions back to basis states."
+        ],
+        "rows": 10,
+        "context": [],
+        "plot": null
+      }
+    ],
+    "steps": [
+      {
+        "title": "Open the single-qubit simulator",
+        "text": "Use the browser tool below or Part A of the supplied notebook.",
+        "details": [
+          "Select the Single Qubit guide, separately from the Double Qubit guide. The simulator uses a two-entry complex vector ordered [α,β] for |0⟩,|1⟩.",
+          "Identify the θ and φ inputs, state amplitudes, Bloch arrow and probability bars. All angle values are radians.",
+          "Keep the observation tables blank until you calculate or observe a state; the website does not prefill expected values as your work."
+        ],
+        "tip": "The simulator uses exact statevector evolution, not random measurement shots.",
+        "scene": "apparatus",
+        "labels": [
+          "Basis order: |0⟩, |1⟩",
+          "Angles in radians",
+          "Amplitudes are not probabilities"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/single-qubit/step-01.svg"
+      },
+      {
+        "title": "Prepare the basis states",
+        "text": "Check the north and south poles before trying superpositions.",
+        "details": [
+          "Enter θ=0; choose any φ. The state is |0⟩ up to global phase and the Bloch arrow points along +z.",
+          "Enter θ=π; φ sets only an overall phase on |1⟩. The Bloch arrow points along −z.",
+          "Record representative amplitudes and verify that the sum of squared magnitudes is 1. A phase angle at a pole is not a distinct location."
+        ],
+        "tip": "Use 3.14159265… for π in the numeric input.",
+        "scene": "basis",
+        "labels": [
+          "θ=0 → north / |0⟩",
+          "θ=π → south / |1⟩",
+          "At poles φ is physically redundant"
+        ],
+        "tableIds": [
+          "single-bloch"
+        ],
+        "image": "/illustrations/single-qubit/step-02.svg"
+      },
+      {
+        "title": "Explore the equator and relative phase",
+        "text": "Set θ=π/2 and change φ while watching the state.",
+        "details": [
+          "At φ=0, the amplitudes give |+⟩=(|0⟩+|1⟩)/√2 and the arrow lies on +x.",
+          "At φ=π/2, the relative phase gives (|0⟩+i|1⟩)/√2 and the arrow lies on +y. At φ=π, it points along −x.",
+          "Notice that P(0)=P(1)=1/2 around the equator even though the relative phase and Bloch direction change. Record these differences in the remarks column."
+        ],
+        "tip": "Unchanged computational-basis probabilities do not imply the state is unchanged.",
+        "scene": "phase",
+        "labels": [
+          "θ=π/2 fixes the equator",
+          "φ changes relative phase",
+          "P0=P1=1/2 on the equator"
+        ],
+        "tableIds": [
+          "single-bloch"
+        ],
+        "image": "/illustrations/single-qubit/step-03.svg"
+      },
+      {
+        "title": "Complete Part A and check normalisation",
+        "text": "Calculate each state from its chosen angles.",
+        "details": [
+          "Use α=cos(θ/2) and β=(cosφ+i sinφ)sin(θ/2). Record real and imaginary parts rather than dropping i.",
+          "Compute |α|²+|β|². It should be 1 within rounding. The arrow’s unit length is another pure-state check.",
+          "If using negative θ values from the printed table, calculate them directly. To describe the same state in standard angles, adjust relative phase as needed instead of declaring the input invalid."
+        ],
+        "tip": "Normalisation refers to squared magnitudes, not the sum of raw amplitudes.",
+        "scene": "table",
+        "labels": [
+          "Write both complex coefficients",
+          "Norm² = |α|² + |β|²",
+          "Keep rounding separate from exact state"
+        ],
+        "tableIds": [
+          "single-bloch"
+        ],
+        "image": "/illustrations/single-qubit/step-04.svg"
+      },
+      {
+        "title": "Apply the Pauli X gate",
+        "text": "Use the original input state and exchange its two coefficients.",
+        "details": [
+          "Prepare a chosen input, then select X. The output is β|0⟩+α|1⟩.",
+          "For |0⟩, verify the result is |1⟩. For a general complex state, copy both transformed amplitudes and their probabilities.",
+          "Record the X output in the X column of the same input row. Reset to that original input before the next gate comparison."
+        ],
+        "tip": "X is a 180° Bloch rotation about x up to a global phase.",
+        "scene": "gate-x",
+        "labels": [
+          "Original [α,β]",
+          "X output [β,α]",
+          "Do not chain comparison gates"
+        ],
+        "tableIds": [
+          "single-pauli"
+        ],
+        "image": "/illustrations/single-qubit/step-05.svg"
+      },
+      {
+        "title": "Compare the Pauli Y and Z gates",
+        "text": "Apply each gate independently to the same input.",
+        "details": [
+          "Select Y on a fresh copy: output coefficients are [−iβ,iα]. Preserve the complex factors even when probabilities swap as with X.",
+          "Select Z on the original state: output is [α,−β]. Probabilities in the |0⟩,|1⟩ basis do not change, but relative phase usually does.",
+          "Record separate Y and Z columns. Test each Pauli twice to verify a return to the original vector within numerical precision."
+        ],
+        "tip": "The Y gate differs from X by phase action; dropping i hides the difference.",
+        "scene": "gate-yz",
+        "labels": [
+          "Y: [−iβ, iα]",
+          "Z: [α, −β]",
+          "X²=Y²=Z²=I"
+        ],
+        "tableIds": [
+          "single-pauli"
+        ],
+        "image": "/illustrations/single-qubit/step-06.svg"
+      },
+      {
+        "title": "Apply the Hadamard gate",
+        "text": "Mix the amplitudes through sum and difference.",
+        "details": [
+          "Prepare the original input and select H. Calculate output [(α+β)/√2,(α−β)/√2].",
+          "Check H|0⟩=|+⟩, H|1⟩=|−⟩ and H|+⟩=|0⟩. H does not always create a superposition from an already superposed state.",
+          "Fill the Hadamard table with input and output. Apply H twice to check recovery of the input."
+        ],
+        "tip": "H is unitary; output normalisation must remain 1.",
+        "scene": "gate-h",
+        "labels": [
+          "H mixes sum and difference",
+          "|0⟩ ↔ |+⟩",
+          "H² returns the original input"
+        ],
+        "tableIds": [
+          "single-h"
+        ],
+        "image": "/illustrations/single-qubit/step-07.svg"
+      },
+      {
+        "title": "Compare states, phases and probabilities",
+        "text": "Finish the gate tables using a consistent state convention.",
+        "details": [
+          "For each input compare how the gates move the Bloch arrow and how the computational-basis probabilities change.",
+          "Distinguish relative phase from a common global phase. Two outputs differing only by one overall complex factor represent the same physical pure state.",
+          "Record the completed comparison tables and any rounding tolerance. This guide covers single-qubit states only; use the Double Qubit guide for entanglement and two-wire gates."
+        ],
+        "tip": "A single Bloch sphere describes one pure qubit, not a general entangled two-qubit state.",
+        "scene": "summary",
+        "labels": [
+          "State vector + phase + probabilities",
+          "Global phase is unobservable",
+          "One-qubit norm remains 1"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/single-qubit/step-08.svg"
+      }
+    ],
+    "models": [
+      {
+        "kind": "bloch",
+        "title": "Bloch-sphere reference",
+        "description": "The polar angle θ is measured from +z; φ is the azimuth. Pure-state arrows lie on the unit sphere.",
+        "image": "/illustrations/single-qubit/model-1.svg"
+      },
+      {
+        "kind": "single-circuit",
+        "title": "Single-qubit gate circuit",
+        "description": "Prepare one input, apply one selected gate and inspect the resulting statevector. Comparison gates are separate experiments.",
+        "image": "/illustrations/single-qubit/model-2.svg"
+      }
+    ],
+    "connections": null,
+    "notes": [],
+    "cover": "/illustrations/single-qubit/step-01.svg",
+    "learning": [
+      "State and normalisation",
+      "Bloch parameterisation",
+      "Bloch coordinates"
+    ],
+    "questions": [],
+    "xLabel": "",
+    "yLabel": "",
+    "explanation": ""
+  },
+  {
+    "id": "double-qubit",
+    "name": "Double Qubit",
+    "manualNumber": "9B",
+    "cat": "Quantum Physics",
+    "sourcePages": "79–83 (PDF 82–86)",
+    "time": "Guided lab session",
+    "level": "Hard",
+    "hue": "from-indigo-100 to-violet-200",
+    "description": "Prepare two-qubit product and entangled states, compare CNOT with SWAP, and determine when separate single-qubit Bloch angles exist.",
+    "materials": [
+      "Built-in two-qubit statevector simulator",
+      "Or Part 3 of the instructor’s Qiskit notebook",
+      "Two-qubit state and gate observation tables"
+    ],
+    "safety": [
+      "Use one explicit bit order throughout: this guide writes |first,second⟩ and CNOT controls the first (left) ket bit.",
+      "Qiskit displays strings as |q1 q0⟩. Map the manual’s first/left bit to q1 if reproducing its CNOT matrix in Qiskit.",
+      "A general entangled state cannot be assigned two independent pure-state Bloch-sphere angle pairs."
+    ],
+    "formulas": [
+      {
+        "label": "General state",
+        "expression": "|Ψ⟩ = c00|00⟩+c01|01⟩+c10|10⟩+c11|11⟩",
+        "notes": "Vector order is [c00,c01,c10,c11], with Σ|cij|²=1. The first ket position is the control for the manual’s CNOT."
+      },
+      {
+        "label": "CNOT action",
+        "expression": "[c00,c01,c10,c11] → [c00,c01,c11,c10]",
+        "notes": "|c,t⟩→|c,t⊕c⟩. First bit 0: target unchanged. First bit 1: target flipped."
+      },
+      {
+        "label": "SWAP action",
+        "expression": "[c00,c01,c10,c11] → [c00,c10,c01,c11]",
+        "notes": "Exchanges |01⟩ and |10⟩ while leaving |00⟩ and |11⟩ unchanged."
+      },
+      {
+        "label": "Pure-state separability test",
+        "expression": "c00 c11 − c01 c10 = 0",
+        "notes": "Zero determinant means the coefficient matrix has rank one and the nonzero normalised pure state factorises. A nonzero determinant indicates entanglement; numerical comparisons need tolerance."
+      },
+      {
+        "label": "Angles of a factorised qubit",
+        "expression": "θ=2 arccos|α|; φ=argβ−argα",
+        "notes": "After removing global phase and choosing standard angles. At a pole the relative phase is undefined/irrelevant. Do not calculate these as pure-state angles for an entangled subsystem."
+      }
+    ],
+    "tables": [
+      {
+        "id": "two-angles",
+        "title": "Two-qubit states: factorisation and Bloch angles",
+        "columns": [
+          {
+            "key": "input",
+            "label": "Input state",
+            "kind": "text"
+          },
+          {
+            "key": "separable",
+            "label": "Separable / entangled",
+            "kind": "text"
+          },
+          {
+            "key": "theta1",
+            "label": "θ1 (rad / N/A)",
+            "kind": "text"
+          },
+          {
+            "key": "phi1",
+            "label": "φ1 (rad / N/A)",
+            "kind": "text"
+          },
+          {
+            "key": "theta2",
+            "label": "θ2 (rad / N/A)",
+            "kind": "text"
+          },
+          {
+            "key": "phi2",
+            "label": "φ2 (rad / N/A)",
+            "kind": "text"
+          }
+        ],
+        "instructions": [
+          "Use the ten states in the manual: |00⟩, |01⟩, |10⟩, |11⟩, (|00⟩+|11⟩)/√2, (|01⟩+|10⟩)/√2, (|00⟩+|01⟩+|10⟩+|11⟩)/2, (|00⟩+i|11⟩)/√2, (|00⟩−|11⟩)/√2 and (|01⟩−i|10⟩)/√2.",
+          "Check factorisation before filling angles. For an entangled state write N/A — entangled in the angle fields; do not invent two pure-qubit arrows.",
+          "For product states extract each normalised factor, remove global phase, and calculate its angles. Mark a pole’s φ as arbitrary/undefined rather than falsely unique."
+        ],
+        "rows": 10,
+        "context": [],
+        "plot": null
+      },
+      {
+        "id": "two-gates",
+        "title": "CNOT and SWAP comparison",
+        "columns": [
+          {
+            "key": "input",
+            "label": "Input |Ψ⟩",
+            "kind": "text"
+          },
+          {
+            "key": "cnot",
+            "label": "CNOT|Ψ⟩",
+            "kind": "text"
+          },
+          {
+            "key": "swap",
+            "label": "SWAP|Ψ⟩",
+            "kind": "text"
+          },
+          {
+            "key": "remarks",
+            "label": "Entanglement / remarks",
+            "kind": "text"
+          }
+        ],
+        "instructions": [
+          "Use the manual’s ten inputs: the four basis states; (|00⟩+|10⟩)/√2; (|00⟩+|01⟩)/√2; (|10⟩+|11⟩)/√2; the uniform four-term state; (|01⟩+|10⟩)/√2; and |+⟩⊗|0⟩. The fifth and last inputs are equivalent and may be recorded as a repeat.",
+          "Apply CNOT and SWAP independently to fresh copies of the input. Keep complex phases and normalisation.",
+          "Label the first/left ket bit as CNOT control. Statevector results from Qiskit require attention to its q1 q0 display convention."
+        ],
+        "rows": 10,
+        "context": [],
+        "plot": null
+      }
+    ],
+    "steps": [
+      {
+        "title": "Set the two-qubit basis convention",
+        "text": "Write the order before preparing any input.",
+        "details": [
+          "Use [|00⟩,|01⟩,|10⟩,|11⟩] for the four vector entries. In this guide “first qubit” means the left ket position.",
+          "The upper wire in the illustrated manual-style circuit is that first/left control, while the lower wire is the second/target.",
+          "If using Qiskit’s default display, its strings are |q1 q0⟩. To reproduce the manual’s left-bit-controlled truth table use q1 as control and q0 as target, or explicitly remap the notation."
+        ],
+        "tip": "Do not compare matrices or state strings until their qubit order matches.",
+        "scene": "apparatus",
+        "labels": [
+          "Vector order: 00,01,10,11",
+          "First / left bit is control",
+          "Qiskit strings are q1 q0"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/double-qubit/step-01.svg"
+      },
+      {
+        "title": "Prepare and check the four basis states",
+        "text": "Test one nonzero coefficient at a time.",
+        "details": [
+          "Select |00⟩, |01⟩, |10⟩ and |11⟩ in the browser tool or supplied notebook. Record the corresponding four-entry vectors.",
+          "Verify the squared norm is 1 and the probability of the chosen basis outcome is 1.",
+          "These are product states. Factor each into first-qubit and second-qubit basis states before assigning angles."
+        ],
+        "tip": "A basis-state label names two bits; it is not a single-qubit Bloch point.",
+        "scene": "basis",
+        "labels": [
+          "One basis coefficient equals 1",
+          "The other three equal 0",
+          "All four basis states are products"
+        ],
+        "tableIds": [
+          "two-angles"
+        ],
+        "image": "/illustrations/double-qubit/step-02.svg"
+      },
+      {
+        "title": "Prepare superpositions and Bell-type states",
+        "text": "Keep the coefficients complex where the manual includes i.",
+        "details": [
+          "Prepare the uniform product state (|00⟩+|01⟩+|10⟩+|11⟩)/2 and check that four probabilities of 1/4 sum to 1.",
+          "Prepare (|00⟩+|11⟩)/√2 and the other Bell-type combinations in the manual, including relative phases ±1 or ±i.",
+          "Record all four amplitudes. States can have identical computational-basis probabilities while differing in relative phase and subsequent gate behaviour."
+        ],
+        "tip": "Probability bars alone cannot show the phase of a coefficient.",
+        "scene": "superposition",
+        "labels": [
+          "Uniform state: amplitudes 1/2",
+          "Bell pair: two amplitudes 1/√2",
+          "Preserve ± and i"
+        ],
+        "tableIds": [
+          "two-angles"
+        ],
+        "image": "/illustrations/double-qubit/step-03.svg"
+      },
+      {
+        "title": "Test separability before filling angle columns",
+        "text": "Evaluate the coefficient-matrix determinant.",
+        "details": [
+          "Arrange coefficients as [[c00,c01],[c10,c11]] and compute c00c11−c01c10, retaining complex arithmetic.",
+          "If its magnitude is zero within a stated tolerance, factor the pure state into two one-qubit states and normalise both factors.",
+          "If it is nonzero, classify the state as entangled and enter N/A in the four pure-state angle cells. Each subsystem is then generally mixed, not represented by a unit pure-state Bloch arrow."
+        ],
+        "tip": "Normalisation alone does not prove separability.",
+        "scene": "factor",
+        "labels": [
+          "Determinant c00c11−c01c10",
+          "Zero → factorisable pure state",
+          "Nonzero → angles N/A"
+        ],
+        "tableIds": [
+          "two-angles"
+        ],
+        "image": "/illustrations/double-qubit/step-04.svg"
+      },
+      {
+        "title": "Calculate angles only for product states",
+        "text": "Extract each factor’s polar angle and relative phase.",
+        "details": [
+          "For a normalised factor α|0⟩+β|1⟩, remove a common global phase and compute θ=2 arccos|α|.",
+          "When both coefficients are nonzero, compute φ=argβ−argα modulo 2π. At a pole, record φ as arbitrary or undefined.",
+          "Fill θ1,φ1,θ2,φ2 in the manual’s first/second order. Check the tensor product reconstructs the original state up to global phase."
+        ],
+        "tip": "Do not use the four joint coefficients directly as the two single-qubit α,β pairs.",
+        "scene": "angles",
+        "labels": [
+          "Factor first, then calculate angles",
+          "Relative phase argβ−argα",
+          "Reconstruct with a tensor product"
+        ],
+        "tableIds": [
+          "two-angles"
+        ],
+        "image": "/illustrations/double-qubit/step-05.svg"
+      },
+      {
+        "title": "Apply CNOT with the first bit as control",
+        "text": "Flip the second bit only in components whose first bit is 1.",
+        "details": [
+          "For a basis input verify 00→00, 01→01, 10→11 and 11→10.",
+          "For a superposition apply this mapping to each basis component and add the transformed terms; coefficients and their phases travel with the components.",
+          "Record the output in the CNOT column. Do not overwrite the input before computing the separate SWAP result."
+        ],
+        "tip": "CNOT is asymmetric: changing which qubit is the control changes the operation.",
+        "scene": "cnot",
+        "labels": [
+          "Control on the first / left wire",
+          "00,01 unchanged",
+          "10 and 11 exchange"
+        ],
+        "tableIds": [
+          "two-gates"
+        ],
+        "image": "/illustrations/double-qubit/step-06.svg"
+      },
+      {
+        "title": "Apply SWAP to a fresh copy of each input",
+        "text": "Exchange first and second qubit positions.",
+        "details": [
+          "Verify 00→00, 01→10, 10→01 and 11→11.",
+          "For a superposition exchange the c01 and c10 entries while leaving c00 and c11 untouched. Preserve all signs and phases.",
+          "Record the SWAP output beside the CNOT output for the same original input. SWAP exchanges the two subsystems; it does not act as a controlled flip."
+        ],
+        "tip": "The comparison table applies each gate independently, not SWAP after CNOT.",
+        "scene": "swap",
+        "labels": [
+          "SWAP exchanges wire states",
+          "01 and 10 exchange",
+          "00,11 unchanged"
+        ],
+        "tableIds": [
+          "two-gates"
+        ],
+        "image": "/illustrations/double-qubit/step-07.svg"
+      },
+      {
+        "title": "Create and recognise entanglement with CNOT",
+        "text": "Use a superposed control and a target initially in |0⟩.",
+        "details": [
+          "Prepare |+⟩⊗|0⟩=(|00⟩+|10⟩)/√2 in the manual’s left-bit-first convention.",
+          "Apply CNOT and verify the output is (|00⟩+|11⟩)/√2. Its coefficient determinant is nonzero, so it is entangled.",
+          "Compare the result with SWAP on the original input, which gives |0⟩⊗|+⟩ and remains a product. Record that contrast."
+        ],
+        "tip": "Correlated probabilities alone do not fully characterise entanglement; use the pure-state factorisation test here.",
+        "scene": "bell",
+        "labels": [
+          "|+⟩⊗|0⟩ enters CNOT",
+          "Bell output: (00+11)/√2",
+          "SWAP alone preserves separability"
+        ],
+        "tableIds": [
+          "two-gates"
+        ],
+        "image": "/illustrations/double-qubit/step-08.svg"
+      },
+      {
+        "title": "Complete both two-qubit tables",
+        "text": "Check norm, bit order and phase for every entry.",
+        "details": [
+          "Fill all prescribed input rows, preserving the manual’s repeats as repeats rather than pretending they are new states.",
+          "For every gate output verify the sum of squared magnitudes is 1. Compare equivalent state vectors up to global phase where appropriate.",
+          "Summarise which inputs CNOT leaves unchanged, how SWAP differs, and why the entangled rows cannot be assigned two independent pure-state angle pairs."
+        ],
+        "tip": "Use the simulator as a transparent statevector calculation, not as an unlabelled source of “experimental” samples.",
+        "scene": "summary",
+        "labels": [
+          "Two separate observation tables",
+          "Norm² remains 1 after both gates",
+          "Entangled angle cells remain N/A"
+        ],
+        "tableIds": [],
+        "image": "/illustrations/double-qubit/step-09.svg"
+      }
+    ],
+    "models": [
+      {
+        "kind": "two-circuit",
+        "title": "CNOT and SWAP circuits",
+        "description": "The first/left ket bit is the CNOT control. The SWAP symbol exchanges both wires.",
+        "image": "/illustrations/double-qubit/model-1.svg"
+      },
+      {
+        "kind": "two-probability",
+        "title": "Bell-state probability reference",
+        "description": "The example (|00⟩+|11⟩)/√2 has probabilities 1/2,0,0,1/2. This is a labelled model, not a student observation.",
+        "image": "/illustrations/double-qubit/model-2.svg"
+      }
+    ],
+    "connections": null,
+    "notes": [],
+    "cover": "/illustrations/double-qubit/step-01.svg",
+    "learning": [
+      "General state",
+      "CNOT action",
+      "SWAP action"
+    ],
+    "questions": [],
+    "xLabel": "",
+    "yLabel": "",
+    "explanation": ""
+  }
+]
